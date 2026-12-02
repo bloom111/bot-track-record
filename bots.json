@@ -30,6 +30,14 @@
     ]
   },
   {
+    "slug": "judgment",
+    "name": "Judgment bot",
+    "status": "live",
+    "capital": 4000,
+    "source": "news-impact: judgment_bot/state",
+    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys of at most half the account per day. Market-on-close orders. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test."
+  },
+  {
     "slug": "rsi-dip",
     "name": "RSI dip bot",
     "status": "retired 2026-11-25",

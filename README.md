@@ -8,6 +8,7 @@ Dashboard: `docs/index.html` (GitHub Pages, served from `docs/`).
 | Original Bot | live | 2026-11-24 | $2,500 | four market types (trend x volatility), one buy rule per type on S&P 500 stocks, pauses after sharp drops |
 | Fully optimized bot | live | 2026-12 | $4,000 | same market types, tuned settings, 20% buys, idle money in SPY above its 200-day average, market-on-close orders |
 | Stacked core bot | live, experiment | 2026-12 | $4,000 | 35% SSO / 17.5% IEF / 17.5% GLD / 30% QQQ, core reset quarterly, split yearly |
+| Judgment bot | live, experiment | 2026-12 | $4,000 | no rules: a language model reads news and filings daily and decides, inside hard limits |
 | RSI dip bot | retired 2026-11-25 | 2026-11-17 | $500 | 2-day RSI dip buying (below 10, sell above 55 or -10%); kept so nothing that traded is hidden |
 
 All trading is on Alpaca **paper** accounts: simulated fills at real prices, no real money. Not investment advice.
@@ -40,6 +41,7 @@ git show <commit>:bots/original/orders.csv | sha256sum   # compare with the line
 | `bots/<bot>/trades.csv` | closed trades (stock bots) |
 | `bots/<bot>/config.json` | the bot's settings in force at each run; any change shows in the history |
 | `bots/<bot>/book.json` | cash, positions and orders waiting to fill, with the time they were published |
+| `bots/<bot>/decisions.jsonl` | Judgment bot only: each day's decision with the model's reasoning, published before the orders are sent |
 | `proofs/` | fingerprints and OpenTimestamps proofs |
 | `docs/data.json` | numbers the dashboard reads, rebuilt by `.github/workflows/build.yml` |
 | `publish.py`, `ci/publish.sh` | the publishing code the bots run |
