@@ -5,10 +5,10 @@ Dashboard: `docs/index.html` (GitHub Pages, served from `docs/`).
 
 | Bot | Status | Started | Starting money | Rules |
 |---|---|---|---|---|
-| Original Bot | live | 2026-11-24 | $2,500 | four market types, one rule set per type, S&P 500 stocks |
-| Fully optimized bot | live | 2026-12 | $4,000 | same market types, tuned settings, SPY core, market-on-close orders |
-| Stacked core bot | live, experiment | 2026-12 | $4,000 | 50% SSO / 25% IEF / 25% GLD, quarterly reset |
-| RSI dip bot | retired 2026-11-25 | 2026-11-17 | $500 | 2-day RSI dip buying; kept so nothing that traded is hidden |
+| Original Bot | live | 2026-11-24 | $2,500 | four market types (trend x volatility), one buy rule per type on S&P 500 stocks, pauses after sharp drops |
+| Fully optimized bot | live | 2026-12 | $4,000 | same market types, tuned settings, 20% buys, idle money in SPY above its 200-day average, market-on-close orders |
+| Stacked core bot | live, experiment | 2026-12 | $4,000 | 35% SSO / 17.5% IEF / 17.5% GLD / 30% QQQ, core reset quarterly, split yearly |
+| RSI dip bot | retired 2026-11-25 | 2026-11-17 | $500 | 2-day RSI dip buying (below 10, sell above 55 or -10%); kept so nothing that traded is hidden |
 
 All trading is on Alpaca **paper** accounts: simulated fills at real prices, no real money. Not investment advice.
 The research that led to these bots, including every design that failed, is in [STUDY.md](STUDY.md).
@@ -38,6 +38,7 @@ git show <commit>:bots/original/orders.csv | sha256sum   # compare with the line
 | `bots/<bot>/equity.csv` | account value each session, with SPY's close and fees paid so far |
 | `bots/<bot>/orders.csv` | every order: sent (`note=submitted`), then filled; `order_ref` is a hash of the broker's order id |
 | `bots/<bot>/trades.csv` | closed trades (stock bots) |
+| `bots/<bot>/config.json` | the bot's settings in force at each run; any change shows in the history |
 | `bots/<bot>/book.json` | cash, positions and orders waiting to fill, with the time they were published |
 | `proofs/` | fingerprints and OpenTimestamps proofs |
 | `docs/data.json` | numbers the dashboard reads, rebuilt by `.github/workflows/build.yml` |

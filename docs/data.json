@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-02T19:56:20Z",
+ "built_at_utc": "2026-12-02T21:20:49Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -11,7 +11,8 @@
    "status": "live",
    "capital": 2500,
    "source": "paper-trader: regime/state",
-   "rules": "Classifies the market into four types (SPY above/below its 200-day average, calm/volatile) and runs one rule set per type (RSI dip, moving-average trend, MACD, breakout) on S&P 500 stocks. Up to 2 new buys a day of $500, sized by volatility. Market orders after the close, filled at the next open.",
+   "rules": "Each evening it sorts the market into four types by SPY's 200-day average (rising or falling) and its 20-day volatility (calm or volatile, split at 20%). Each type has its own buy rule on S&P 500 stocks: MACD cross, 50/200-day average cross, 100-day breakout, or 5-day RSI dip. Each position is sold by the rule that bought it. Up to 2 new buys a day of about $500, sized by volatility. No new buys after SPY falls more than 4% in 5 days or volatility jumps above 25%. Market orders after the close, filled at the next open.",
+   "settings_file": "bots/original/config.json",
    "orders": 0,
    "closed_trades": 0,
    "book": {
@@ -75,7 +76,8 @@
    "status": "live",
    "capital": 4000,
    "source": "paper-trader: risky/state",
-   "rules": "Same four market types with settings tuned in backtests: one buy a day at 20% of the account, a SPY core position, and market-on-close orders sent about 40 minutes before the close.",
+   "rules": "The same four market types and buy rules, with settings tuned on 2006-2026 backtests. At most one new buy a day, at 20% of the account (at least $800, capped at $1,600, cap rising 10% a year). Money not in stocks sits in SPY while SPY is above its 200-day average and in cash below it. Same pause after sharp drops. Market-on-close orders sent about 40 minutes before the close.",
+   "settings_file": "bots/optimized/config.json",
    "orders": 0,
    "closed_trades": 0,
    "book": {},
@@ -87,7 +89,14 @@
    "status": "live",
    "capital": 4000,
    "source": "news-impact: stacked_bot/state",
-   "rules": "50% SSO (2x S&P 500 fund), 25% IEF (7-10 year Treasuries), 25% GLD (gold). Rebalanced only after a quarter-end, and only if a fund is more than 5 points off target. Labelled experiment: it did not pass the design study's own rules (about a 19% chance its backtest edge is more than luck).",
+   "rules": "35% SSO (2x S&P 500 fund), 17.5% IEF (7-10 year Treasuries), 17.5% GLD (gold) and 30% QQQ (Nasdaq 100). The first three are the stacked core, reset to their weights after a quarter-end if one is more than 5 points off. The QQQ sleeve is left alone except for a yearly reset if the split is more than 10 points off. Labelled experiment: neither part passed the design study's own rules, and the QQQ sleeve was tested only on 2011-2026, the years the largest companies led. It expresses the view that they keep leading.",
+   "changes": [
+    {
+     "date": "2026-12-02",
+     "what": "30% QQQ sleeve added before the first trade (was 50% SSO, 25% IEF, 25% GLD)"
+    }
+   ],
+   "settings_file": "bots/stacked/config.json",
    "orders": 0,
    "closed_trades": 0,
    "book": {},
@@ -99,7 +108,8 @@
    "status": "retired 2026-11-25",
    "capital": 500,
    "source": "paper-trader: archive/rsi-bot/state",
-   "rules": "Bought $125 of S&P 500 stocks whose 2-day RSI closed below 10 and sold when it closed above 50. Stopped after one week and replaced by the Original Bot. Kept here so the record includes everything that traded.",
+   "rules": "Bought $125 of S&P 500 stocks whose 2-day RSI closed below 10 (up to 2 a day), sold when it closed above 55 or after a 10% loss. Stopped after one week and replaced by the Original Bot. Kept here so the record includes everything that traded.",
+   "settings_file": "bots/rsi-dip/config.json",
    "orders": 11,
    "closed_trades": 2,
    "book": {

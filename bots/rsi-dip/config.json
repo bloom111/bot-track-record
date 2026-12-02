@@ -1,0 +1,23 @@
+{
+ "data_feed": "sip",
+ "fee_per_order": 0.33,
+ "max_days_held": 0,
+ "max_new_per_day": 2,
+ "pause": {
+  "drop5_pct": 4,
+  "on": true,
+  "vol_pct": 25
+ },
+ "position_size": 125,
+ "rank_by": "shares",
+ "start_capital": 500,
+ "stop_loss_pct": 10,
+ "strategy": {
+  "buy_below": 10,
+  "name": "rsi_dip",
+  "rsi_length": 2,
+  "sell_above": 55
+ },
+ "trend_filter_200d": false,
+ "universe": "sp500"
+}

@@ -1,0 +1,24 @@
+{
+ "bufferPct": 1,
+ "capital": 4000,
+ "core": {
+  "GLD": 0.25,
+  "IEF": 0.25,
+  "SSO": 0.5
+ },
+ "data_feed": "sip",
+ "fee": 0,
+ "feeMaxPct": 1,
+ "feeMin": 0.35,
+ "feePct": 0,
+ "feePerShare": 0.0035,
+ "market_symbol": "SPY",
+ "resetBandPct": 5,
+ "sleeve": {
+  "QQQ": 1.0
+ },
+ "sleeveShare": 0.3,
+ "splitBandPct": 10,
+ "sweepMin": 25,
+ "sweepPct": 2
+}

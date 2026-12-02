@@ -82,6 +82,14 @@ def ingest(slug, state_dir, repo):
     if divs:
         write_csv(os.path.join(out, "dividends.csv"), list(divs[0].keys()), divs)
 
+    # The settings in force, published with every run so any change shows in the history.
+    cfg = os.path.join(os.path.dirname(os.path.abspath(state_dir)), "config.json")
+    if os.path.exists(cfg):
+        with open(cfg) as f:
+            settings = json.load(f)
+        with open(os.path.join(out, "config.json"), "w") as f:
+            json.dump(settings, f, indent=1, sort_keys=True)
+
     st = {}
     p = os.path.join(state_dir, "state.json")
     if os.path.exists(p):
@@ -172,7 +180,8 @@ def build(repo, div_path):
         if os.path.exists(os.path.join(d, "book.json")):
             with open(os.path.join(d, "book.json")) as f:
                 book = json.load(f)
-        entry = {**b, "orders": len(orders), "closed_trades": len(trades), "book": book, "series": []}
+        settings_file = f"bots/{b['slug']}/config.json" if os.path.exists(os.path.join(d, "config.json")) else None
+        entry = {**b, "settings_file": settings_file, "orders": len(orders), "closed_trades": len(trades), "book": book, "series": []}
         if eq:
             cap = float(b["capital"])
             # SPY buy and hold with the same money, bought at the first session's close, dividends reinvested.
