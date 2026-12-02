@@ -1,0 +1,18 @@
+{
+ "published_at_utc": "2026-12-02T19:56:08Z",
+ "last_session": "2026-11-24",
+ "started": "2026-11-17",
+ "cash": 381.14,
+ "positions": {
+  "NKE": 3.510955
+ },
+ "orders_waiting_to_fill": [
+  {
+   "order_ref": "e53c264f1ba2",
+   "session": "2026-11-24",
+   "symbol": "NKE",
+   "side": "sell",
+   "qty": 3.510955056
+  }
+ ]
+}

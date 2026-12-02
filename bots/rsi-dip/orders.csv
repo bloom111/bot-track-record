@@ -1,0 +1,12 @@
+session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
+2026-11-17,0dbe8537898a,NVDA,buy,125.0,,accepted,,,,,submitted
+2026-11-17,0d53f072a114,NKE,buy,125.0,,accepted,,,,,submitted
+2026-11-17,0d53f072a114,NKE,buy,125.0,,filled,3.510955056,35.6,2026-11-18T14:30:05.907759Z,,booked 2026-11-18
+2026-11-17,0dbe8537898a,NVDA,buy,125.0,,filled,0.784965144,159.23,2026-11-18T14:30:00.107114Z,,booked 2026-11-18
+2026-11-18,213390a9fb0a,INTC,buy,125.0,,accepted,,,,,submitted
+2026-11-18,213390a9fb0a,INTC,buy,125.0,,filled,2.161334947,57.83,2026-11-19T14:31:30.584305Z,,booked 2026-11-19
+2026-11-20,cb5c2415293f,INTC,sell,,2.161334947,accepted,,,,,submitted
+2026-11-20,2591aefc81ef,NVDA,sell,,0.784965144,accepted,,,,,submitted
+2026-11-20,cb5c2415293f,INTC,sell,,2.161334947,filled,2.161334947,58.58,2026-11-23T14:30:56.781662Z,,booked 2026-11-23
+2026-11-20,2591aefc81ef,NVDA,sell,,0.784965144,filled,0.784965144,167.08,2026-11-23T14:30:00.799709Z,,booked 2026-11-23
+2026-11-24,e53c264f1ba2,NKE,sell,,3.510955056,accepted,,,,,submitted

@@ -1,0 +1,176 @@
+{
+ "built_at_utc": "2026-12-02T19:56:20Z",
+ "tax_rate": 0.26375,
+ "fund_exemption": 0.3,
+ "min_sessions": 60,
+ "spy_dividends_included": true,
+ "bots": [
+  {
+   "slug": "original",
+   "name": "Original Bot",
+   "status": "live",
+   "capital": 2500,
+   "source": "paper-trader: regime/state",
+   "rules": "Classifies the market into four types (SPY above/below its 200-day average, calm/volatile) and runs one rule set per type (RSI dip, moving-average trend, MACD, breakout) on S&P 500 stocks. Up to 2 new buys a day of $500, sized by volatility. Market orders after the close, filled at the next open.",
+   "orders": 0,
+   "closed_trades": 0,
+   "book": {
+    "published_at_utc": "2026-12-02T19:56:08Z",
+    "last_session": "2026-12-01",
+    "started": "2026-11-24",
+    "cash": 2500.0,
+    "positions": {},
+    "orders_waiting_to_fill": []
+   },
+   "series": [
+    {
+     "d": "2026-11-24",
+     "bot": 2500.0,
+     "spy": 2499.65
+    },
+    {
+     "d": "2026-11-25",
+     "bot": 2500.0,
+     "spy": 2492.42
+    },
+    {
+     "d": "2026-11-27",
+     "bot": 2500.0,
+     "spy": 2532.83
+    },
+    {
+     "d": "2026-11-30",
+     "bot": 2500.0,
+     "spy": 2548.82
+    },
+    {
+     "d": "2026-12-01",
+     "bot": 2500.0,
+     "spy": 2570.14
+    }
+   ],
+   "start": "2026-11-24",
+   "last": "2026-12-01",
+   "fees_paid": 0.0,
+   "bot_value": 2500.0,
+   "spy_value": 2570.14,
+   "bot_return_pct": 0.0,
+   "spy_return_pct": 2.81,
+   "bot_after_tax": 2500.0,
+   "spy_after_tax": 2557.19,
+   "bot_stats": {
+    "sessions": 4,
+    "vol_pct": 0.0,
+    "max_drawdown_pct": 0.0
+   },
+   "spy_stats": {
+    "sessions": 4,
+    "vol_pct": 12.47,
+    "max_drawdown_pct": -0.29
+   }
+  },
+  {
+   "slug": "optimized",
+   "name": "Fully optimized bot",
+   "status": "live",
+   "capital": 4000,
+   "source": "paper-trader: risky/state",
+   "rules": "Same four market types with settings tuned in backtests: one buy a day at 20% of the account, a SPY core position, and market-on-close orders sent about 40 minutes before the close.",
+   "orders": 0,
+   "closed_trades": 0,
+   "book": {},
+   "series": []
+  },
+  {
+   "slug": "stacked",
+   "name": "Stacked core bot",
+   "status": "live",
+   "capital": 4000,
+   "source": "news-impact: stacked_bot/state",
+   "rules": "50% SSO (2x S&P 500 fund), 25% IEF (7-10 year Treasuries), 25% GLD (gold). Rebalanced only after a quarter-end, and only if a fund is more than 5 points off target. Labelled experiment: it did not pass the design study's own rules (about a 19% chance its backtest edge is more than luck).",
+   "orders": 0,
+   "closed_trades": 0,
+   "book": {},
+   "series": []
+  },
+  {
+   "slug": "rsi-dip",
+   "name": "RSI dip bot",
+   "status": "retired 2026-11-25",
+   "capital": 500,
+   "source": "paper-trader: archive/rsi-bot/state",
+   "rules": "Bought $125 of S&P 500 stocks whose 2-day RSI closed below 10 and sold when it closed above 50. Stopped after one week and replaced by the Original Bot. Kept here so the record includes everything that traded.",
+   "orders": 11,
+   "closed_trades": 2,
+   "book": {
+    "published_at_utc": "2026-12-02T19:56:08Z",
+    "last_session": "2026-11-24",
+    "started": "2026-11-17",
+    "cash": 381.14,
+    "positions": {
+     "NKE": 3.510955
+    },
+    "orders_waiting_to_fill": [
+     {
+      "order_ref": "e53c264f1ba2",
+      "session": "2026-11-24",
+      "symbol": "NKE",
+      "side": "sell",
+      "qty": 3.510955056
+     }
+    ]
+   },
+   "series": [
+    {
+     "d": "2026-11-17",
+     "bot": 500.0,
+     "spy": 499.65
+    },
+    {
+     "d": "2026-11-18",
+     "bot": 495.34,
+     "spy": 498.12
+    },
+    {
+     "d": "2026-11-19",
+     "bot": 479.59,
+     "spy": 488.35
+    },
+    {
+     "d": "2026-11-20",
+     "bot": 448.99,
+     "spy": 470.57
+    },
+    {
+     "d": "2026-11-23",
+     "bot": 499.67,
+     "spy": 492.73
+    },
+    {
+     "d": "2026-11-24",
+     "bot": 506.66,
+     "spy": 490.33
+    }
+   ],
+   "start": "2026-11-17",
+   "last": "2026-11-24",
+   "fees_paid": 1.65,
+   "bot_value": 506.66,
+   "spy_value": 490.33,
+   "bot_return_pct": 1.33,
+   "spy_return_pct": -1.93,
+   "bot_after_tax": 504.9,
+   "spy_after_tax": 490.33,
+   "bot_stats": {
+    "sessions": 5,
+    "vol_pct": 106.52,
+    "max_drawdown_pct": -10.2
+   },
+   "spy_stats": {
+    "sessions": 5,
+    "vol_pct": 49.59,
+    "max_drawdown_pct": -5.82
+   }
+  }
+ ]
+}

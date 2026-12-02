@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "original",
+    "name": "Original Bot",
+    "status": "live",
+    "capital": 2500,
+    "source": "paper-trader: regime/state",
+    "rules": "Classifies the market into four types (SPY above/below its 200-day average, calm/volatile) and runs one rule set per type (RSI dip, moving-average trend, MACD, breakout) on S&P 500 stocks. Up to 2 new buys a day of $500, sized by volatility. Market orders after the close, filled at the next open."
+  },
+  {
+    "slug": "optimized",
+    "name": "Fully optimized bot",
+    "status": "live",
+    "capital": 4000,
+    "source": "paper-trader: risky/state",
+    "rules": "Same four market types with settings tuned in backtests: one buy a day at 20% of the account, a SPY core position, and market-on-close orders sent about 40 minutes before the close."
+  },
+  {
+    "slug": "stacked",
+    "name": "Stacked core bot",
+    "status": "live",
+    "capital": 4000,
+    "source": "news-impact: stacked_bot/state",
+    "rules": "50% SSO (2x S&P 500 fund), 25% IEF (7-10 year Treasuries), 25% GLD (gold). Rebalanced only after a quarter-end, and only if a fund is more than 5 points off target. Labelled experiment: it did not pass the design study's own rules (about a 19% chance its backtest edge is more than luck)."
+  },
+  {
+    "slug": "rsi-dip",
+    "name": "RSI dip bot",
+    "status": "retired 2026-11-25",
+    "capital": 500,
+    "source": "paper-trader: archive/rsi-bot/state",
+    "rules": "Bought $125 of S&P 500 stocks whose 2-day RSI closed below 10 and sold when it closed above 50. Stopped after one week and replaced by the Original Bot. Kept here so the record includes everything that traded."
+  }
+]

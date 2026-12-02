@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<title>Bot Track Record</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: a broker statement. One summary ledger up top, then one account section per bot, then method and proofs. */
+:root {
+  --bg: #f6f7f5; --panel: #ffffff; --fg: #1c2321; --muted: #5d6763; --line: #dde2df;
+  --bot: #1f6f5c; --spy: #8a8f8c; --good: #1f7a3a; --bad: #b3372b; --warn: #9a6a00; --chip: #eaeeec;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121615; --panel: #1a1f1e; --fg: #e4e9e6; --muted: #98a29e; --line: #2c3432;
+  --bot: #5cc2a6; --spy: #8d9592; --good: #5cc27a; --bad: #ef7b6e; --warn: #e0b040; --chip: #242b29; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121615; --panel: #1a1f1e; --fg: #e4e9e6; --muted: #98a29e; --line: #2c3432;
+  --bot: #5cc2a6; --spy: #8d9592; --good: #5cc27a; --bad: #ef7b6e; --warn: #e0b040; --chip: #242b29; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); margin: 0 }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: .01em }
+h1 { font-size: 2.1rem } h2 { font-size: 1.35rem } h3 { font-size: 1.1rem }
+p { margin: 0; max-width: 68ch }
+a { color: var(--bot) }
+.lede { color: var(--muted); font-size: 1.02rem }
+.meta { font: 12.5px var(--mono); color: var(--muted) }
+header { display: grid; gap: 10px }
+.note { border-left: 3px solid var(--warn); padding: 8px 14px; background: var(--panel); max-width: 76ch; font-size: 14px }
+section { display: grid; gap: 14px; min-width: 0 }
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap }
+th { font: 600 11.5px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+th:first-child, td:first-child { text-align: left }
+tr:last-child td { border-bottom: 0 }
+td.num { font-family: var(--mono); font-size: 13.5px }
+.pos { color: var(--good) } .neg { color: var(--bad) } .dim { color: var(--muted) }
+.chip { display: inline-block; font: 500 11.5px var(--body); padding: 2px 8px; border-radius: 99px; background: var(--chip); color: var(--muted); margin-left: 6px; vertical-align: 1px }
+.chip.live { color: var(--good) }
+.bots { display: grid; gap: 18px }
+.bot { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) }
+.bot > * { min-width: 0 }
+.bot .head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13.5px; align-content: start }
+.facts dt { color: var(--muted) } .facts dd { margin: 0; font-family: var(--mono); font-size: 13px; text-align: right }
+.rules { font-size: 14px; color: var(--muted) }
+svg.chart { width: 100%; height: auto; display: block }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted) }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: 3px; margin-right: 6px }
+.empty { color: var(--muted); font-size: 14px; border: 1px dashed var(--line); border-radius: 6px; padding: 28px; text-align: center; align-self: center }
+.pending { font-size: 13.5px } .pending code { font: 12.5px var(--mono) }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px }
+.cols > div { display: grid; gap: 8px; align-content: start }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; font: 12.5px var(--mono); margin: 0 }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px }
+@media (max-width: 720px) { .bot { grid-template-columns: minmax(0, 1fr) } h1 { font-size: 1.7rem } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Bot Track Record</h1>
+    <p class="lede">Every trading bot I run, measured against simply holding SPY. Each bot publishes its orders here while they are still waiting to fill, so nothing can be picked after the fact. Losers and retired bots stay on the page.</p>
+    <p class="meta" id="built">Loading…</p>
+    <p class="note">Paper trading on Alpaca: simulated fills at real market prices, no real money. Fees follow IBKR Pro Tiered. This is a research log, not investment advice. Records shorter than 12 months are mostly noise.</p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="scroll"><table id="summary"></table></div>
+    <p class="meta">SPY column: the same starting money put into SPY at the bot's first close, dividends reinvested. Sharpe and t-value appear once a bot has <span id="minsess">60</span> sessions.</p>
+  </section>
+
+  <section>
+    <h2>Bots</h2>
+    <div class="bots" id="bots"></div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2>How the numbers are worked out</h2>
+      <ul>
+        <li>Each bot keeps its own book with a fixed starting amount, separate from the paper account's balance.</li>
+        <li>Fees: IBKR Pro Tiered for US stocks ($0.0035 per share, at least $0.35, at most 1% of the trade), already taken off each bot's value. The SPY benchmark pays the same fee once.</li>
+        <li>After German tax: 26.375% (Abgeltungsteuer plus Soli, no church tax) on the gain if everything were sold today. The SPY benchmark is treated as an equity ETF, so 30% of its gain is tax-free. The bots get no such exemption. The €1,000 allowance and the Vorabpauschale are left out.</li>
+        <li>Dollars are shown as dollars; currency effects are ignored.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How to check this record</h2>
+      <ul>
+        <li>Each bot pushes its files to this repository right after it sends its orders. Orders sent after the close fill at the next open; market-on-close orders are sent about 40 minutes before the close. The commit history shows the order existed before the fill.</li>
+        <li>Each publication leaves a fingerprint in <code>proofs/</code> (SHA-256 of every file) with an OpenTimestamps proof anchored in the Bitcoin blockchain, so even a rewritten git history can't backdate a trade.</li>
+        <li>Paper-trader's own repository logs the same orders independently.</li>
+      </ul>
+      <pre>pip install opentimestamps-client
+ots verify proofs/&lt;time&gt;-original.sha256.ots
+sha256sum bots/original/orders.csv</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>The research behind the bots</h2>
+    <p>Before these bots, 134 strategy designs were backtested from 2006 to 2026 under rules written down before each run. None passed. The full study, including every failed design, will be published here.</p>
+  </section>
+</div>
+
+<script>
+const fmt$ = v => v == null ? "–" : "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (v, sign = true) => v == null ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(2) + "%";
+const cls = v => v == null ? "dim" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function chart(series, cap) {
+  const W = 560, H = 220, L = 58, R = 12, T = 12, B = 26;
+  const ys = series.flatMap(p => [p.bot, p.spy]).filter(v => v != null).concat(cap);
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  const pad = Math.max((hi - lo) * 0.12, cap * 0.005); lo -= pad; hi += pad;
+  const n = series.length, x = i => L + (n < 2 ? 0 : i * (W - L - R) / (n - 1)), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const ticks = [lo + (hi - lo) * 0.1, (lo + hi) / 2, hi - (hi - lo) * 0.1];
+  const path = k => series.map((p, i) => p[k] == null ? "" : `${i && series[i - 1][k] != null ? "L" : "M"}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
+  const last = series[n - 1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Account value against SPY">
+    ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--muted)">$${Math.round(t).toLocaleString("en-US")}</text>`).join("")}
+    <line x1="${L}" x2="${W - R}" y1="${y(cap)}" y2="${y(cap)}" stroke="var(--muted)" stroke-dasharray="3 4"/>
+    <path d="${path("spy")}" fill="none" stroke="var(--spy)" stroke-width="1.8"/>
+    <path d="${path("bot")}" fill="none" stroke="var(--bot)" stroke-width="2.4"/>
+    <circle cx="${x(n - 1)}" cy="${y(last.bot)}" r="3.5" fill="var(--bot)"/>
+    <text x="${L}" y="${H - 6}" font-size="11" font-family="var(--mono)" fill="var(--muted)">${series[0].d}</text>
+    <text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--muted)">${last.d}</text>
+  </svg>`;
+}
+
+function render(D) {
+  document.getElementById("built").textContent = `Updated ${D.built_at_utc.replace("T", " ").replace("Z", " UTC")}`
+    + (D.spy_dividends_included ? "" : " · SPY dividends not available in this build");
+  document.getElementById("minsess").textContent = D.min_sessions;
+  const ratio = (s, k) => s && s[k] != null ? s[k].toFixed(2) : "–";
+  const rows = D.bots.map(b => {
+    const live = b.status === "live", has = b.series && b.series.length;
+    const diff = has && b.spy_return_pct != null ? b.bot_return_pct - b.spy_return_pct : null;
+    const enough = has && b.bot_stats.sessions >= D.min_sessions;
+    return `<tr><td>${esc(b.name)}<span class="chip ${live ? "live" : ""}">${esc(b.status)}</span></td>
+      <td class="num">${has ? b.start : "not started"}</td>
+      <td class="num">${has ? b.bot_stats.sessions : "–"}</td>
+      <td class="num ${cls(b.bot_return_pct)}">${has ? pct(b.bot_return_pct) : "–"}</td>
+      <td class="num ${cls(b.spy_return_pct)}">${has ? pct(b.spy_return_pct) : "–"}</td>
+      <td class="num ${cls(diff)}">${diff == null ? "–" : pct(diff).replace("%", " pts")}</td>
+      <td class="num">${has ? fmt$(b.bot_after_tax) + " / " + fmt$(b.spy_after_tax) : "–"}</td>
+      <td class="num">${has ? pct(b.bot_stats.max_drawdown_pct, false) : "–"}</td>
+      <td class="num">${enough ? ratio(b.bot_stats, "sharpe") + " / " + ratio(b.spy_stats, "sharpe") : '<span class="dim">too early</span>'}</td>
+      <td class="num">${enough ? ratio(b.bot_stats, "t_value") + " / " + ratio(b.spy_stats, "t_value") : '<span class="dim">too early</span>'}</td>
+      <td class="num">${has ? fmt$(b.fees_paid) : "–"}</td></tr>`;
+  }).join("");
+  document.getElementById("summary").innerHTML = `<thead><tr><th>Bot</th><th>Since</th><th>Sessions</th><th>Return</th><th>SPY</th><th>Difference</th><th>After tax, bot / SPY</th><th>Max drawdown</th><th>Sharpe, bot / SPY</th><th>t-value, bot / SPY</th><th>Fees</th></tr></thead><tbody>${rows}</tbody>`;
+
+  document.getElementById("bots").innerHTML = D.bots.map(b => {
+    const has = b.series && b.series.length, bk = b.book || {}, live = b.status === "live";
+    const wait = (bk.orders_waiting_to_fill || []);
+    const pos = Object.entries(bk.positions || {});
+    const facts = has ? `<dl class="facts">
+        <dt>Starting money</dt><dd>${fmt$(b.capital)}</dd>
+        <dt>Value now</dt><dd>${fmt$(b.bot_value)}</dd>
+        <dt>Same money in SPY</dt><dd>${fmt$(b.spy_value)}</dd>
+        <dt>Volatility, yearly</dt><dd>${b.bot_stats.vol_pct != null ? b.bot_stats.vol_pct.toFixed(1) + "%" : "–"} <span class="dim">/ ${b.spy_stats.vol_pct != null ? b.spy_stats.vol_pct.toFixed(1) + "%" : "–"}</span></dd>
+        <dt>Orders sent</dt><dd>${b.orders}</dd>
+        <dt>Closed trades</dt><dd>${b.closed_trades}</dd>
+        <dt>Holding</dt><dd>${pos.length ? pos.map(([s]) => esc(s)).join(" ") : "cash only"}</dd>
+      </dl>` : "";
+    const pend = live && wait.length ? `<div class="pending"><strong>Orders waiting to fill</strong>, published ${esc((bk.published_at_utc || "").replace("T", " ").replace("Z", " UTC"))}:<br>${wait.map(o => `<code>${esc(o.side)} ${esc(o.symbol)} ${o.notional != null ? "$" + o.notional : o.qty + " sh"}</code>`).join(", ")}</div>` : "";
+    return `<article class="bot">
+      <div class="head"><h3>${esc(b.name)}</h3><span class="chip ${live ? "live" : ""}">${esc(b.status)}</span><span class="meta">bots/${esc(b.slug)}/</span></div>
+      <div style="display:grid;gap:12px;align-content:start"><p class="rules">${esc(b.rules)}</p>${facts}${pend}</div>
+      ${has ? `<div style="display:grid;gap:6px">${chart(b.series, b.capital)}<div class="legend"><span><i style="background:var(--bot)"></i>${esc(b.name)}</span><span><i style="background:var(--spy)"></i>SPY, same money</span></div></div>`
+            : `<div class="empty">No published sessions yet. The first row appears after this bot's first run.</div>`}
+    </article>`;
+  }).join("");
+}
+
+if (window.TRACK_DATA) render(window.TRACK_DATA);
+else fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(render)
+  .catch(() => { document.getElementById("built").textContent = "Could not load data.json."; });
+</script>
