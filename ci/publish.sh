@@ -8,7 +8,7 @@ TR=$1; shift
 pip install -q opentimestamps-client >/dev/null 2>&1 || echo "OpenTimestamps client not installed; proofs stay unstamped"
 for pair in "$@"; do
   slug=${pair%%:*}; dir=${pair#*:}
-  if [ ! -d "$dir" ]; then echo "$slug: $dir does not exist yet, skipped"; continue; fi
+  if [ ! -f "$dir/state.json" ]; then echo "$slug: no book in $dir yet, skipped"; continue; fi
   out=$(python "$TR/publish.py" ingest "$slug" "$dir" --repo "$TR") || { echo "$slug: ingest failed"; continue; }
   echo "$out"
   proof=$(echo "$out" | tail -1)
