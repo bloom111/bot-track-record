@@ -4,7 +4,7 @@ Public track record of the paper-trading bots.
 
   python publish.py ingest SLUG STATE_DIR [--repo DIR]
       Run by each bot's own workflow right after it has placed its orders (before they fill).
-      Copies the bot's book into bots/SLUG/ with nothing private in it (Alpaca order ids are replaced by a
+      Copies the bot's book (and decisions.jsonl, if the bot writes one) into bots/SLUG/ with nothing private in it (Alpaca order ids are replaced by a
       short hash, no keys or account numbers exist in these files), and writes proofs/DATE-SLUG.sha256, a
       fingerprint of what was published that can be timestamped with OpenTimestamps.
 
@@ -81,6 +81,13 @@ def ingest(slug, state_dir, repo):
     divs = read_csv(os.path.join(state_dir, "dividends.csv"))
     if divs:
         write_csv(os.path.join(out, "dividends.csv"), list(divs[0].keys()), divs)
+
+    # A bot whose decisions are made by a language model publishes each decision with its reasoning, before the
+    # orders are sent (one JSON object per line: orders, reasoning, what it looked up, what the limits changed).
+    dec = os.path.join(state_dir, "decisions.jsonl")
+    if os.path.exists(dec):
+        with open(dec) as f, open(os.path.join(out, "decisions.jsonl"), "w") as g:
+            g.write(f.read())
 
     # The settings in force, published with every run so any change shows in the history.
     cfg = os.path.join(os.path.dirname(os.path.abspath(state_dir)), "config.json")
