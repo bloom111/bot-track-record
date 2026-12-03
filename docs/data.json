@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-03T19:51:20Z",
+ "built_at_utc": "2026-12-03T20:14:31Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -78,10 +78,40 @@
    "source": "paper-trader: risky/state",
    "rules": "The same four market types and buy rules, with settings tuned on 2006-2026 backtests. At most one new buy a day, at 20% of the account (at least $800, capped at $1,600, cap rising 10% a year). Money not in stocks sits in SPY while SPY is above its 200-day average and in cash below it. Same pause after sharp drops. Market-on-close orders sent about 40 minutes before the close.",
    "settings_file": "bots/optimized/config.json",
-   "orders": 0,
+   "orders": 1,
    "closed_trades": 0,
-   "book": {},
-   "series": []
+   "book": {
+    "published_at_utc": "2026-12-03T20:14:14Z",
+    "last_session": "2026-12-03",
+    "started": "2026-12-03",
+    "cash": 4000.0,
+    "positions": {},
+    "orders_waiting_to_fill": []
+   },
+   "series": [
+    {
+     "d": "2026-12-03",
+     "bot": 4000.0,
+     "spy": 3999.65
+    }
+   ],
+   "start": "2026-12-03",
+   "last": "2026-12-03",
+   "fees_paid": 0.0,
+   "bot_value": 4000.0,
+   "spy_value": 3999.65,
+   "bot_return_pct": 0.0,
+   "spy_return_pct": -0.01,
+   "bot_after_tax": 4000.0,
+   "spy_after_tax": 3999.65,
+   "bot_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   },
+   "spy_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   }
   },
   {
    "slug": "stacked",
@@ -110,17 +140,40 @@
    "source": "news-impact: judgment_bot/state",
    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys only with the cash on the book. Market-on-close orders. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test.",
    "settings_file": "bots/judgment/config.json",
-   "orders": 0,
+   "orders": 2,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-03T19:51:07Z",
-    "last_session": null,
+    "published_at_utc": "2026-12-03T19:51:15Z",
+    "last_session": "2026-12-02",
     "started": "2026-12-03",
     "cash": 4000.0,
     "positions": {},
     "orders_waiting_to_fill": []
    },
-   "series": []
+   "series": [
+    {
+     "d": "2026-12-02",
+     "bot": 4000.0,
+     "spy": 3999.65
+    }
+   ],
+   "start": "2026-12-02",
+   "last": "2026-12-02",
+   "fees_paid": 0.0,
+   "bot_value": 4000.0,
+   "spy_value": 3999.65,
+   "bot_return_pct": 0.0,
+   "spy_return_pct": -0.01,
+   "bot_after_tax": 4000.0,
+   "spy_after_tax": 3999.65,
+   "bot_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   },
+   "spy_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   }
   },
   {
    "slug": "rsi-dip",
