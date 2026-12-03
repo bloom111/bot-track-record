@@ -1,3 +1,5 @@
 session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
 2026-12-03,,SPY,buy,3364.81,,"rejected: HTTP 422: {""code"":42210000,""message"":""fractional orders must be DAY orders""}",,,,,submitted
 2026-12-03,,SHY,buy,593.79,,"rejected: HTTP 422: {""code"":42210000,""message"":""fractional orders must be DAY orders""}",,,,,submitted
+2026-12-03,fa7cdab96322,SPY,buy,3364.81,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-03,12a7a09ce12a,SHY,buy,593.79,,pending_new,,,,,"submitted now, the fraction of a share"

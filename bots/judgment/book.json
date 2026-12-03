@@ -1,8 +1,23 @@
 {
- "published_at_utc": "2026-12-03T19:51:15Z",
+ "published_at_utc": "2026-12-03T20:34:54Z",
  "last_session": "2026-12-02",
  "started": "2026-12-03",
  "cash": 4000.0,
  "positions": {},
- "orders_waiting_to_fill": []
+ "orders_waiting_to_fill": [
+  {
+   "order_ref": "12a7a09ce12a",
+   "session": "2026-12-03",
+   "symbol": "SHY",
+   "side": "buy",
+   "notional": 593.79
+  },
+  {
+   "order_ref": "fa7cdab96322",
+   "session": "2026-12-03",
+   "symbol": "SPY",
+   "side": "buy",
+   "notional": 3364.81
+  }
+ ]
 }
