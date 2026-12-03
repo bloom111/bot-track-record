@@ -3,9 +3,15 @@
     "slug": "original",
     "name": "Original Bot",
     "status": "live",
-    "capital": 2500,
+    "capital": 4000,
     "source": "paper-trader: regime/state",
-    "rules": "Each evening it sorts the market into four types by SPY's 200-day average (rising or falling) and its 20-day volatility (calm or volatile, split at 20%). Each type has its own buy rule on S&P 500 stocks: MACD cross, 50/200-day average cross, 100-day breakout, or 5-day RSI dip. Each position is sold by the rule that bought it. Up to 2 new buys a day of about $500, sized by volatility. No new buys after SPY falls more than 4% in 5 days or volatility jumps above 25%. Market orders after the close, filled at the next open."
+    "rules": "Each evening it sorts the market into four types by SPY's 200-day average (rising or falling) and its 20-day volatility (calm or volatile, split at 20%). Each type has its own buy rule on S&P 500 stocks: MACD cross, 50/200-day average cross, 100-day breakout, or 5-day RSI dip. Each position is sold by the rule that bought it. Up to 2 new buys a day of about $500, sized by volatility. No new buys after SPY falls more than 4% in 5 days or volatility jumps above 25%. Market orders after the close, filled at the next open.",
+    "changes": [
+      {
+        "date": "2026-12-04",
+        "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/original"
+      }
+    ]
   },
   {
     "slug": "optimized",
@@ -13,7 +19,13 @@
     "status": "live",
     "capital": 4000,
     "source": "paper-trader: risky/state",
-    "rules": "The same four market types and buy rules, with settings tuned on 2006-2026 backtests. At most one new buy a day, at 20% of the account (at least $800, capped at $1,600, cap rising 10% a year). Money not in stocks sits in SPY while SPY is above its 200-day average and in cash below it. Same pause after sharp drops. Market-on-close orders sent about 40 minutes before the close."
+    "rules": "The same four market types and buy rules, with settings tuned on 2006-2026 backtests. At most one new buy a day, at 20% of the account (at least $800, capped at $1,600, cap rising 10% a year). Money not in stocks sits in SPY while SPY is above its 200-day average and in cash below it. Same pause after sharp drops. Market-on-close orders sent about 40 minutes before the close.",
+    "changes": [
+      {
+        "date": "2026-12-04",
+        "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/optimized"
+      }
+    ]
   },
   {
     "slug": "stacked",
@@ -26,6 +38,10 @@
       {
         "date": "2026-12-02",
         "what": "30% QQQ sleeve added before the first trade (was 50% SSO, 25% IEF, 25% GLD)"
+      },
+      {
+        "date": "2026-12-04",
+        "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/stacked"
       }
     ]
   },
@@ -35,7 +51,13 @@
     "status": "live",
     "capital": 4000,
     "source": "news-impact: judgment_bot/state",
-    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys only with the cash on the book. Market-on-close orders. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test."
+    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys only with the cash on the book. Market-on-close orders. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test.",
+    "changes": [
+      {
+        "date": "2026-12-04",
+        "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/judgment"
+      }
+    ]
   },
   {
     "slug": "rsi-dip",
