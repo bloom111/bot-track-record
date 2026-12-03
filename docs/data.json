@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-03T20:35:05Z",
+ "built_at_utc": "2026-12-03T20:37:15Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -127,10 +127,48 @@
     }
    ],
    "settings_file": "bots/stacked/config.json",
-   "orders": 0,
+   "orders": 4,
    "closed_trades": 0,
-   "book": {},
-   "series": []
+   "book": {
+    "published_at_utc": "2026-12-03T20:36:56Z",
+    "last_session": "2026-12-02",
+    "started": "2026-12-02",
+    "cash": 4000.0,
+    "positions": {},
+    "orders_waiting_to_fill": [
+     {
+      "order_ref": "f5768fff8a37",
+      "session": "2026-12-02",
+      "symbol": "IEF",
+      "side": "buy",
+      "notional": 693.0
+     }
+    ]
+   },
+   "series": [
+    {
+     "d": "2026-12-02",
+     "bot": 4000.0,
+     "spy": 3999.65
+    }
+   ],
+   "start": "2026-12-02",
+   "last": "2026-12-02",
+   "fees_paid": 0.0,
+   "bot_value": 4000.0,
+   "spy_value": 3999.65,
+   "bot_return_pct": 0.0,
+   "spy_return_pct": -0.01,
+   "bot_after_tax": 4000.0,
+   "spy_after_tax": 3999.65,
+   "bot_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   },
+   "spy_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   }
   },
   {
    "slug": "judgment",
