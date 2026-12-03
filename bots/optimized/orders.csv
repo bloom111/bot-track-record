@@ -1,0 +1,2 @@
+session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
+2026-12-03,,SPY,buy,3960.0,,"rejected: HTTP 422: {""code"":42210000,""message"":""fractional orders must be DAY orders""}",,,,,submitted
