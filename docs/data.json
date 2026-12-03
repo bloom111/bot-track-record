@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-02T22:23:17Z",
+ "built_at_utc": "2026-12-03T19:51:20Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -109,10 +109,17 @@
    "capital": 4000,
    "source": "news-impact: judgment_bot/state",
    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys only with the cash on the book. Market-on-close orders. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test.",
-   "settings_file": null,
+   "settings_file": "bots/judgment/config.json",
    "orders": 0,
    "closed_trades": 0,
-   "book": {},
+   "book": {
+    "published_at_utc": "2026-12-03T19:51:07Z",
+    "last_session": null,
+    "started": "2026-12-03",
+    "cash": 4000.0,
+    "positions": {},
+    "orders_waiting_to_fill": []
+   },
    "series": []
   },
   {
