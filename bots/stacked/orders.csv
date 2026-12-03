@@ -1,0 +1,5 @@
+session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
+2026-12-02,,SSO,buy,1386.0,,"rejected: HTTP 403: {""buying_power"":""520.96"",""code"":40310000,""cost_basis"":""1386"",""message"":""insufficient buying power""}",,,,,submitted
+2026-12-02,f5768fff8a37,IEF,buy,693.0,,pending_new,,,,,submitted
+2026-12-02,,GLD,buy,693.0,,"rejected: HTTP 403: {""buying_power"":""349.08"",""code"":40310000,""cost_basis"":""693"",""message"":""insufficient buying power""}",,,,,submitted
+2026-12-02,,QQQ,buy,1188.0,,"rejected: HTTP 403: {""buying_power"":""349.08"",""code"":40310000,""cost_basis"":""1188"",""message"":""insufficient buying power""}",,,,,submitted

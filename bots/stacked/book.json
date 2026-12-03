@@ -1,0 +1,16 @@
+{
+ "published_at_utc": "2026-12-03T20:36:56Z",
+ "last_session": "2026-12-02",
+ "started": "2026-12-02",
+ "cash": 4000.0,
+ "positions": {},
+ "orders_waiting_to_fill": [
+  {
+   "order_ref": "f5768fff8a37",
+   "session": "2026-12-02",
+   "symbol": "IEF",
+   "side": "buy",
+   "notional": 693.0
+  }
+ ]
+}
