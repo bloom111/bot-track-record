@@ -1,8 +1,65 @@
 {
- "published_at_utc": "2026-12-04T19:49:28Z",
+ "published_at_utc": "2026-12-04T19:49:36Z",
  "last_session": "2026-12-03",
  "started": "2026-12-04",
  "cash": 4000.0,
  "positions": {},
- "orders_waiting_to_fill": []
+ "orders_waiting_to_fill": [
+  {
+   "order_ref": "f13e06040776",
+   "session": "2026-12-04",
+   "symbol": "SHY",
+   "side": "buy",
+   "notional": 24.94
+  },
+  {
+   "order_ref": "4e92ab5e40c8",
+   "session": "2026-12-04",
+   "symbol": "SHY",
+   "side": "buy",
+   "qty": 7
+  },
+  {
+   "order_ref": "b171883958c3",
+   "session": "2026-12-04",
+   "symbol": "SPY",
+   "side": "buy",
+   "notional": 383.92
+  },
+  {
+   "order_ref": "d81e4e38c7ce",
+   "session": "2026-12-04",
+   "symbol": "SPY",
+   "side": "buy",
+   "qty": 3
+  },
+  {
+   "order_ref": "bba84e823fc9",
+   "session": "2026-12-04",
+   "symbol": "XLP",
+   "side": "buy",
+   "notional": 39.41
+  },
+  {
+   "order_ref": "4e15d1f2b930",
+   "session": "2026-12-04",
+   "symbol": "XLP",
+   "side": "buy",
+   "qty": 3
+  },
+  {
+   "order_ref": "efd2c3992ffd",
+   "session": "2026-12-04",
+   "symbol": "XLV",
+   "side": "buy",
+   "notional": 105.16
+  },
+  {
+   "order_ref": "1c3465d1397c",
+   "session": "2026-12-04",
+   "symbol": "XLV",
+   "side": "buy",
+   "qty": 2
+  }
+ ]
 }

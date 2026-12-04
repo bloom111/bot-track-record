@@ -1,1 +1,9 @@
 session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
+2026-12-04,d81e4e38c7ce,SPY,buy,,3,pending_new,,,,,submitted at the close
+2026-12-04,b171883958c3,SPY,buy,383.92,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-04,1c3465d1397c,XLV,buy,,2,pending_new,,,,,submitted at the close
+2026-12-04,efd2c3992ffd,XLV,buy,105.16,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-04,4e15d1f2b930,XLP,buy,,3,pending_new,,,,,submitted at the close
+2026-12-04,bba84e823fc9,XLP,buy,39.41,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-04,4e92ab5e40c8,SHY,buy,,7,pending_new,,,,,submitted at the close
+2026-12-04,f13e06040776,SHY,buy,24.94,,pending_new,,,,,"submitted now, the fraction of a share"
