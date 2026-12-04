@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-04T20:46:20Z",
+ "built_at_utc": "2026-12-04T21:26:40Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -199,74 +199,45 @@
     }
    ],
    "settings_file": "bots/judgment/config.json",
-   "orders": 8,
+   "orders": 16,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-04T19:49:36Z",
-    "last_session": "2026-12-03",
+    "published_at_utc": "2026-12-04T21:26:15Z",
+    "last_session": "2026-12-04",
     "started": "2026-12-04",
-    "cash": 4000.0,
-    "positions": {},
-    "orders_waiting_to_fill": [
-     {
-      "order_ref": "f13e06040776",
-      "session": "2026-12-04",
-      "symbol": "SHY",
-      "side": "buy",
-      "notional": 24.94
-     },
-     {
-      "order_ref": "4e92ab5e40c8",
-      "session": "2026-12-04",
-      "symbol": "SHY",
-      "side": "buy",
-      "qty": 7
-     },
-     {
-      "order_ref": "b171883958c3",
-      "session": "2026-12-04",
-      "symbol": "SPY",
-      "side": "buy",
-      "notional": 383.92
-     },
-     {
-      "order_ref": "d81e4e38c7ce",
-      "session": "2026-12-04",
-      "symbol": "SPY",
-      "side": "buy",
-      "qty": 3
-     },
-     {
-      "order_ref": "bba84e823fc9",
-      "session": "2026-12-04",
-      "symbol": "XLP",
-      "side": "buy",
-      "notional": 39.41
-     },
-     {
-      "order_ref": "4e15d1f2b930",
-      "session": "2026-12-04",
-      "symbol": "XLP",
-      "side": "buy",
-      "qty": 3
-     },
-     {
-      "order_ref": "efd2c3992ffd",
-      "session": "2026-12-04",
-      "symbol": "XLV",
-      "side": "buy",
-      "notional": 105.16
-     },
-     {
-      "order_ref": "1c3465d1397c",
-      "session": "2026-12-04",
-      "symbol": "XLV",
-      "side": "buy",
-      "qty": 2
-     }
-    ]
+    "cash": 3167.04,
+    "positions": {
+     "SHY": 0.306876,
+     "SPY": 0.526368,
+     "XLP": 3.426462,
+     "XLV": 0.568606
+    },
+    "orders_waiting_to_fill": []
    },
-   "series": []
+   "series": [
+    {
+     "d": "2026-12-04",
+     "bot": 3997.98,
+     "spy": 3999.65
+    }
+   ],
+   "start": "2026-12-04",
+   "last": "2026-12-04",
+   "fees_paid": 1.65,
+   "bot_value": 3997.98,
+   "spy_value": 3999.65,
+   "bot_return_pct": -0.05,
+   "spy_return_pct": -0.01,
+   "bot_after_tax": 3997.98,
+   "spy_after_tax": 3999.65,
+   "bot_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   },
+   "spy_stats": {
+    "sessions": 0,
+    "max_drawdown_pct": 0.0
+   }
   },
   {
    "slug": "rsi-dip",
