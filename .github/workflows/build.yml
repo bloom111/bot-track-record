@@ -3,7 +3,7 @@ name: Build dashboard
 # Rebuilds docs/data.json after a bot publishes, and upgrades OpenTimestamps proofs once Bitcoin has confirmed them.
 on:
   push:
-    paths: ["bots/**", "bots.json", "publish.py"]
+    paths: ["bots/**", "bots.json", "publish.py", "benchmark/**"]
   schedule:
     - cron: "0 23 * * *"
   workflow_dispatch:
@@ -18,28 +18,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # SPY dividends for the benchmark, from the public paper-trader repository.
-      - name: Get SPY dividends
-        run: curl -fsSL -o /tmp/dividends.csv https://raw.githubusercontent.com/bloom111/paper-trader/main/data/dividends.csv || true
-      - name: Build
-        run: python publish.py build --dividends /tmp/dividends.csv
-      - name: Upgrade timestamps
-        run: |
-          pip install -q opentimestamps-client || exit 0
-          for f in proofs/*.ots; do [ -e "$f" ] && (timeout 60 ots upgrade "$f" || true); done
-          rm -f proofs/*.ots.bak
-      - name: Save
+      - run: pip install -q opentimestamps-client || true
+      # Builds on the newest commit each time: when two bots publish seconds apart, two builds run one after the other,
+      # and the second would otherwise conflict with the first one's docs/data.json when pushing.
+      - name: Build and save
         run: |
           git config user.name "track-record"
           git config user.email "track-record@users.noreply.github.com"
-          git add docs proofs
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Dashboard $(date -u +%FT%TZ)"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python publish.py build --dividends benchmark/spy_dividends.csv
+            if command -v ots >/dev/null; then
+              for f in proofs/*.ots; do [ -e "$f" ] && (timeout 60 ots upgrade "$f" >/dev/null 2>&1 || true); done
+              rm -f proofs/*.ots.bak
+            fi
+            git add docs proofs
+            git diff --cached --quiet && { echo "Nothing changed"; exit 0; }
+            git commit -q -m "Dashboard $(date -u +%FT%TZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
           exit 1

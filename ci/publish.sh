@@ -16,10 +16,15 @@ for pair in "$@"; do
     timeout 90 ots stamp "$proof" >/dev/null 2>&1 && echo "$slug: timestamp requested" || echo "$slug: timestamp skipped"
   fi
 done
+# SPY dividends for the benchmark: paper-trader keeps them in data/dividends.csv (that repository is private).
+if [ -f data/dividends.csv ]; then
+  mkdir -p "$TR/benchmark"
+  awk -F, 'NR==1 || $1=="SPY"' data/dividends.csv > "$TR/benchmark/spy_dividends.csv"
+fi
 cd "$TR" || exit 0
 git config user.name "track-record"
 git config user.email "track-record@users.noreply.github.com"
-git add -A bots proofs
+git add -A bots proofs benchmark
 if git diff --cached --quiet; then echo "Nothing new to publish"; exit 0; fi
 git commit -q -m "Publish $(date -u +%FT%TZ)"
 for i in 1 2 3 4; do
