@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-04T11:20:22Z",
+ "built_at_utc": "2026-12-04T19:49:45Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -79,10 +79,17 @@
      "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/judgment"
     }
    ],
-   "settings_file": null,
+   "settings_file": "bots/judgment/config.json",
    "orders": 0,
    "closed_trades": 0,
-   "book": {},
+   "book": {
+    "published_at_utc": "2026-12-04T19:49:28Z",
+    "last_session": "2026-12-03",
+    "started": "2026-12-04",
+    "cash": 4000.0,
+    "positions": {},
+    "orders_waiting_to_fill": []
+   },
    "series": []
   },
   {
