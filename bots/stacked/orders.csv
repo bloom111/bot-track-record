@@ -1,0 +1,5 @@
+session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
+2026-12-03,8d8809c59bd4,SSO,buy,1386.0,,pending_new,,,,,submitted
+2026-12-03,34b37ba271b7,IEF,buy,693.0,,pending_new,,,,,submitted
+2026-12-03,c95ab790740e,GLD,buy,693.0,,pending_new,,,,,submitted
+2026-12-03,d352ac8eefc9,QQQ,buy,1188.0,,pending_new,,,,,submitted
