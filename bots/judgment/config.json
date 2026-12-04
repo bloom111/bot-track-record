@@ -1,0 +1,62 @@
+{
+ "capital": 4000,
+ "cashBufferPct": 1,
+ "closeWindow": [
+  16,
+  110
+ ],
+ "data_feed": "sip",
+ "effort": "high",
+ "fee": 0,
+ "feeMaxPct": 1,
+ "feeMin": 0.35,
+ "feePct": 0,
+ "feePerShare": 0.0035,
+ "funds": {
+  "EEM": 20,
+  "EFA": 30,
+  "GLD": 30,
+  "IEF": 50,
+  "IWM": 30,
+  "QQQ": 50,
+  "SHY": 100,
+  "SPY": 100,
+  "SSO": 30,
+  "TLT": 30,
+  "XLB": 30,
+  "XLC": 30,
+  "XLE": 30,
+  "XLF": 30,
+  "XLI": 30,
+  "XLK": 30,
+  "XLP": 30,
+  "XLRE": 30,
+  "XLU": 30,
+  "XLV": 30,
+  "XLY": 30
+ },
+ "market_symbol": "SPY",
+ "maxBuyPct": 100,
+ "maxPositions": 25,
+ "maxRounds": 14,
+ "maxRunCostUsd": 2.0,
+ "maxStockPct": 10,
+ "maxToolChars": 24000,
+ "minTradeUsd": 40,
+ "model": "claude-fable-5-2",
+ "newsKeep": 80,
+ "newsMaxItems": 1500,
+ "prices": {
+  "claude-fable-5-2": {
+   "in": 8.0,
+   "out": 40.0
+  },
+  "claude-haiku-5-5": {
+   "in": 0.1,
+   "out": 0.5
+  },
+  "webSearch": 0.01
+ },
+ "triageModel": "claude-haiku-5-5",
+ "webSearches": 4
+}
