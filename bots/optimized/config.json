@@ -1,0 +1,73 @@
+{
+ "boll": {
+  "k": 2,
+  "n": 20
+ },
+ "breakout": {
+  "m": 50,
+  "n": 100
+ },
+ "capital": 4000,
+ "core": "trend",
+ "coreBandPct": 2,
+ "coreBufferPct": 1,
+ "data_feed": "sip",
+ "fee": 0,
+ "feeMaxPct": 1,
+ "feeMin": 0.35,
+ "feePct": 0,
+ "feePerShare": 0.0035,
+ "fill": "close",
+ "macd": {
+  "f": 19,
+  "g": 9,
+  "s": 39
+ },
+ "map": {
+  "downCalm": "breakout",
+  "downWild": "rsi",
+  "upCalm": "macd",
+  "upWild": "sma"
+ },
+ "market_symbol": "SPY",
+ "maxHold": 0,
+ "maxNew": 1,
+ "mode": "regime",
+ "mult": {
+  "downCalm": 1,
+  "downWild": 1,
+  "upCalm": 1,
+  "upWild": 1
+ },
+ "multMax": 2,
+ "multMin": 0.5,
+ "pause": {
+  "drop5_pct": 4,
+  "on": true,
+  "vol_pct": 25
+ },
+ "rank": "shares",
+ "rsi": {
+  "hi": 75,
+  "lo": 10,
+  "n": 5
+ },
+ "size": 800,
+ "sizeCap": 1600,
+ "sizeCapFrom": "2026-12-01",
+ "sizeCapGrowth": 10,
+ "sizeMin": 800,
+ "sizePct": 20,
+ "sma": {
+  "f": 50,
+  "s": 200
+ },
+ "stop": 0,
+ "strat": "rsi",
+ "trend": false,
+ "trendTh": 0,
+ "universe": "sp500",
+ "volSize": false,
+ "volTarget": 15,
+ "volTh": 20
+}
