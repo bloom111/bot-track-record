@@ -3,3 +3,7 @@ session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,fi
 2026-12-03,34b37ba271b7,IEF,buy,693.0,,pending_new,,,,,submitted
 2026-12-03,c95ab790740e,GLD,buy,693.0,,pending_new,,,,,submitted
 2026-12-03,d352ac8eefc9,QQQ,buy,1188.0,,pending_new,,,,,submitted
+2026-12-03,c95ab790740e,GLD,buy,693.0,,filled,1.998609893,346.736,2026-12-04T20:46:02.665070382Z,0.35,booked 2026-12-04
+2026-12-03,d352ac8eefc9,QQQ,buy,1188.0,,filled,1.815488015,654.364,2026-12-04T20:46:02.769272016Z,0.35,booked 2026-12-04
+2026-12-03,8d8809c59bd4,SSO,buy,1386.0,,filled,22.378653318,61.933575,2026-12-04T20:46:07.719407541Z,0.35,booked 2026-12-04
+2026-12-03,34b37ba271b7,IEF,buy,693.0,,filled,7.625330105,90.88,2026-12-04T20:46:05.220318049Z,0.35,booked 2026-12-04

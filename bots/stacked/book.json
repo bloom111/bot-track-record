@@ -1,37 +1,13 @@
 {
- "published_at_utc": "2026-12-04T20:46:07Z",
- "last_session": "2026-12-03",
+ "published_at_utc": "2026-12-05T02:57:56Z",
+ "last_session": "2026-12-04",
  "started": "2026-12-03",
- "cash": 4000.0,
- "positions": {},
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "c95ab790740e",
-   "session": "2026-12-03",
-   "symbol": "GLD",
-   "side": "buy",
-   "notional": 693.0
-  },
-  {
-   "order_ref": "34b37ba271b7",
-   "session": "2026-12-03",
-   "symbol": "IEF",
-   "side": "buy",
-   "notional": 693.0
-  },
-  {
-   "order_ref": "d352ac8eefc9",
-   "session": "2026-12-03",
-   "symbol": "QQQ",
-   "side": "buy",
-   "notional": 1188.0
-  },
-  {
-   "order_ref": "8d8809c59bd4",
-   "session": "2026-12-03",
-   "symbol": "SSO",
-   "side": "buy",
-   "notional": 1386.0
-  }
- ]
+ "cash": 38.64,
+ "positions": {
+  "GLD": 1.99861,
+  "IEF": 7.62533,
+  "QQQ": 1.815488,
+  "SSO": 22.378653
+ },
+ "orders_waiting_to_fill": []
 }
