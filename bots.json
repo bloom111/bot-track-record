@@ -10,6 +10,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/original"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
@@ -24,6 +28,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/optimized"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
@@ -42,6 +50,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/stacked"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
@@ -56,6 +68,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/judgment"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },

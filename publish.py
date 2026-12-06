@@ -27,7 +27,7 @@ FUND_EXEMPT = 0.30       # Teilfreistellung for an equity ETF (the SPY benchmark
 MIN_SESSIONS = 60        # Sharpe and t-value are shown only after this many sessions
 
 EQUITY_COLS = ["session", "cash", "positions_value", "equity", "open_positions", "spy_close",
-               "fees_paid_total", "dividends_total"]
+               "fees_paid_total", "dividends_total", "deposits_total"]
 ORDER_COLS = ["session", "order_ref", "symbol", "side", "notional", "qty", "status", "filled_qty",
               "filled_avg_price", "filled_at", "fee", "note"]
 
@@ -191,33 +191,45 @@ def build(repo, div_path):
         entry = {**b, "settings_file": settings_file, "orders": len(orders), "closed_trades": len(trades), "book": book, "series": []}
         if eq:
             cap = float(b["capital"])
-            # SPY buy and hold with the same money, bought at the first session's close, dividends reinvested.
+            # SPY with the same money: the start capital bought at the first session's close, each monthly deposit
+            # (deposits_total rising) bought at the close of the session it arrived, dividends reinvested, IBKR fees.
+            # Returns and risk use a time-weighted index, so deposits never count as gain.
             p0 = num(eq[0]["spy_close"])
             sh = (cap - ibkr_fee(cap / p0, cap)) / p0 if p0 else None
-            series = []
-            prev = eq[0]["session"]
+            series, bot_idx, spy_idx = [], [1.0], [1.0]
+            prev, prev_dep, prev_bot, prev_spy = eq[0]["session"], num(eq[0].get("deposits_total")) or 0.0, None, None
             for r in eq:
                 s, p = r["session"], num(r["spy_close"])
+                dep = num(r.get("deposits_total")) or 0.0
+                flow = dep - prev_dep if dep > prev_dep else 0.0
                 if sh is not None and p:
                     for ex, rate in spy_div.items():
                         if prev < ex <= s:
                             sh += sh * rate / p
+                    if flow:
+                        sh += (flow - ibkr_fee(flow / p, flow)) / p
                 spy_val = sh * p if (sh is not None and p) else None
-                series.append({"d": s, "bot": float(r["equity"]), "spy": round(spy_val, 2) if spy_val else None})
-                prev = s
+                bot_val = float(r["equity"])
+                if prev_bot:
+                    bot_idx.append(bot_idx[-1] * (bot_val - flow) / prev_bot)
+                    if spy_val and prev_spy:
+                        spy_idx.append(spy_idx[-1] * (spy_val - flow) / prev_spy)
+                series.append({"d": s, "bot": bot_val, "spy": round(spy_val, 2) if spy_val else None, "paid_in": round(cap + dep, 2)})
+                prev, prev_dep, prev_bot, prev_spy = s, dep, bot_val, spy_val
             last = series[-1]
-            bot_v, spy_v = last["bot"], last["spy"]
-            bot_after = bot_v - TAX * max(0.0, bot_v - cap)
-            spy_after = spy_v - TAX * (1 - FUND_EXEMPT) * max(0.0, spy_v - cap) if spy_v else None
+            bot_v, spy_v, paid = last["bot"], last["spy"], last["paid_in"]
+            bot_after = bot_v - TAX * max(0.0, bot_v - paid)
+            spy_after = spy_v - TAX * (1 - FUND_EXEMPT) * max(0.0, spy_v - paid) if spy_v else None
             entry.update({
                 "series": series, "start": series[0]["d"], "last": last["d"],
                 "fees_paid": num(eq[-1].get("fees_paid_total")) or 0.0,
+                "paid_in": paid, "deposits": round(paid - cap, 2),
                 "bot_value": round(bot_v, 2), "spy_value": spy_v,
-                "bot_return_pct": round((bot_v / cap - 1) * 100, 2),
-                "spy_return_pct": round((spy_v / cap - 1) * 100, 2) if spy_v else None,
+                "bot_return_pct": round((bot_idx[-1] - 1) * 100, 2),
+                "spy_return_pct": round((spy_idx[-1] - 1) * 100, 2) if spy_v else None,
                 "bot_after_tax": round(bot_after, 2), "spy_after_tax": round(spy_after, 2) if spy_after else None,
-                "bot_stats": stats([x["bot"] for x in series]),
-                "spy_stats": stats([x["spy"] for x in series if x["spy"]]),
+                "bot_stats": stats(bot_idx),
+                "spy_stats": stats(spy_idx),
             })
         result["bots"].append(entry)
     os.makedirs(os.path.join(repo, "docs"), exist_ok=True)

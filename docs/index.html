@@ -75,7 +75,7 @@ ul { margin: 0; padding-left: 20px; display: grid; gap: 4px }
   <section>
     <h2>Summary</h2>
     <div class="scroll"><table id="summary"></table></div>
-    <p class="meta">SPY column: the same starting money put into SPY at the bot's first close, dividends reinvested. Sharpe and t-value appear once a bot has <span id="minsess">60</span> sessions.</p>
+    <p class="meta">SPY column: the same money put into SPY: the starting money at the bot's first close and each monthly $200 deposit at the close of the day it arrives, dividends reinvested. Returns, Sharpe and drawdown are time-weighted, so deposits never count as gain. Sharpe and t-value appear once a bot has <span id="minsess">60</span> sessions.</p>
   </section>
 
   <section>
@@ -166,9 +166,9 @@ function render(D) {
     const wait = (bk.orders_waiting_to_fill || []);
     const pos = Object.entries(bk.positions || {});
     const facts = has ? `<dl class="facts">
-        <dt>Starting money</dt><dd>${fmt$(b.capital)}</dd>
+        <dt>Starting money</dt><dd>${fmt$(b.capital)}</dd>${b.deposits ? `<dt>Monthly deposits so far</dt><dd>${fmt$(b.deposits)}</dd>` : ""}
         <dt>Value now</dt><dd>${fmt$(b.bot_value)}</dd>
-        <dt>Same money in SPY</dt><dd>${fmt$(b.spy_value)}</dd>
+        <dt>Same money in SPY${b.deposits ? " (deposits too)" : ""}</dt><dd>${fmt$(b.spy_value)}</dd>
         <dt>Volatility, yearly</dt><dd>${b.bot_stats.vol_pct != null ? b.bot_stats.vol_pct.toFixed(1) + "%" : "–"} <span class="dim">/ ${b.spy_stats.vol_pct != null ? b.spy_stats.vol_pct.toFixed(1) + "%" : "–"}</span></dd>
         <dt>Orders sent</dt><dd>${b.orders}</dd>
         <dt>Closed trades</dt><dd>${b.closed_trades}</dd>
