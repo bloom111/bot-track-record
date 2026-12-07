@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-07T09:57:54Z",
+ "built_at_utc": "2026-12-07T19:53:10Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -224,10 +224,10 @@
    ],
    "settings_file": "bots/judgment/config.json",
    "reports": [],
-   "orders": 16,
+   "orders": 20,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-04T21:26:15Z",
+    "published_at_utc": "2026-12-07T19:50:10Z",
     "last_session": "2026-12-04",
     "started": "2026-12-04",
     "cash": 3167.04,
@@ -237,7 +237,36 @@
      "XLP": 3.426462,
      "XLV": 0.568606
     },
-    "orders_waiting_to_fill": []
+    "orders_waiting_to_fill": [
+     {
+      "order_ref": "7e393ffeb7d1",
+      "session": "2026-12-07",
+      "symbol": "SHY",
+      "side": "buy",
+      "notional": 852.67
+     },
+     {
+      "order_ref": "5052899bb11c",
+      "session": "2026-12-07",
+      "symbol": "SPY",
+      "side": "buy",
+      "notional": 1815.66
+     },
+     {
+      "order_ref": "db1ba66e455d",
+      "session": "2026-12-07",
+      "symbol": "XLP",
+      "side": "buy",
+      "notional": 82.37
+     },
+     {
+      "order_ref": "f80fb01ea25e",
+      "session": "2026-12-07",
+      "symbol": "XLV",
+      "side": "buy",
+      "notional": 373.61
+     }
+    ]
    },
    "series": [
     {
