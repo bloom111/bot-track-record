@@ -1,42 +1,13 @@
 {
- "published_at_utc": "2026-12-07T19:50:10Z",
- "last_session": "2026-12-04",
+ "published_at_utc": "2026-12-07T21:26:23Z",
+ "last_session": "2026-12-07",
  "started": "2026-12-04",
- "cash": 3167.04,
+ "cash": 41.37,
  "positions": {
-  "SHY": 0.306876,
-  "SPY": 0.526368,
-  "XLP": 3.426462,
-  "XLV": 0.568606
+  "SHY": 10.801153,
+  "SPY": 3.050769,
+  "XLP": 4.317245,
+  "XLV": 2.588611
  },
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "7e393ffeb7d1",
-   "session": "2026-12-07",
-   "symbol": "SHY",
-   "side": "buy",
-   "notional": 852.67
-  },
-  {
-   "order_ref": "5052899bb11c",
-   "session": "2026-12-07",
-   "symbol": "SPY",
-   "side": "buy",
-   "notional": 1815.66
-  },
-  {
-   "order_ref": "db1ba66e455d",
-   "session": "2026-12-07",
-   "symbol": "XLP",
-   "side": "buy",
-   "notional": 82.37
-  },
-  {
-   "order_ref": "f80fb01ea25e",
-   "session": "2026-12-07",
-   "symbol": "XLV",
-   "side": "buy",
-   "notional": 373.61
-  }
- ]
+ "orders_waiting_to_fill": []
 }
