@@ -63,11 +63,19 @@
     "status": "live",
     "capital": 4000,
     "source": "news-impact: judgment_bot/state",
-    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys only with the cash on the book. Market-on-close orders. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test.",
+    "rules": "No trading rules. Once per trading day, about an hour before the US close, a language model (Claude Fable 5.2, fixed) reads the day's news, SEC filings, earnings calls and prices, may look up more, and decides what the account holds. Its decision and written reasoning are published in decisions.jsonl before the orders are sent. It is judged per calendar quarter against SPY and writes a report on each quarter (linked below). The code only enforces hard limits: long only, no margin, S&P 500 stocks (at most 10% each) and a list of broad funds, at most 25 positions, buys only with the cash on the book. Market orders about an hour before the close. Labelled experiment: a language model has read about the past, so it cannot be backtested honestly, and this forward record is its only test.",
     "changes": [
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/judgment"
+      },
+      {
+        "date": "2026-12-04",
+        "what": "Orders changed from market-on-close to market orders sent right after the decision (about an hour before the close), because Alpaca's paper account let most close orders expire"
+      },
+      {
+        "date": "2026-12-07",
+        "what": "Quarterly framing added to the model's instructions (from the decision of 7 December, same book, no restart): it is told it is judged per calendar quarter on return and Sharpe ratio against SPY with dividends, after fees, that trading costs, and that it should hold a thesis over the quarter instead of reacting to daily news. It keeps that thesis from day to day and writes a report for the owner after each quarter, published here. Framing only: no new rule or limit"
       },
       {
         "date": "2027-01-04",

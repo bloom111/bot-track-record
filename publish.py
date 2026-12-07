@@ -89,6 +89,14 @@ def ingest(slug, state_dir, repo):
         with open(dec) as f, open(os.path.join(out, "decisions.jsonl"), "w") as g:
             g.write(f.read())
 
+    # A bot that writes a report on each quarter (STATE_DIR/reports/YYYY-QN.md) publishes them as report-YYYY-QN.md.
+    rep = os.path.join(state_dir, "reports")
+    if os.path.isdir(rep):
+        for name in sorted(os.listdir(rep)):
+            if name.endswith(".md"):
+                with open(os.path.join(rep, name)) as f, open(os.path.join(out, "report-" + name), "w") as g:
+                    g.write(f.read())
+
     # The settings in force, published with every run so any change shows in the history.
     cfg = os.path.join(os.path.dirname(os.path.abspath(state_dir)), "config.json")
     if os.path.exists(cfg):
@@ -188,7 +196,8 @@ def build(repo, div_path):
             with open(os.path.join(d, "book.json")) as f:
                 book = json.load(f)
         settings_file = f"bots/{b['slug']}/config.json" if os.path.exists(os.path.join(d, "config.json")) else None
-        entry = {**b, "settings_file": settings_file, "orders": len(orders), "closed_trades": len(trades), "book": book, "series": []}
+        reports = sorted(n for n in os.listdir(d) if n.startswith("report-") and n.endswith(".md")) if os.path.isdir(d) else []
+        entry = {**b, "settings_file": settings_file, "reports": [f"bots/{b['slug']}/{n}" for n in reports], "orders": len(orders), "closed_trades": len(trades), "book": book, "series": []}
         if eq:
             cap = float(b["capital"])
             # SPY with the same money: the start capital bought at the first session's close, each monthly deposit
