@@ -10,6 +10,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/original"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
@@ -24,6 +28,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/optimized"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
@@ -42,6 +50,10 @@
       {
         "date": "2026-12-04",
         "what": "Restarted with $4,000 on a fresh book after a short trial (the Alpaca paper accounts were reset and order bugs fixed); the trial record is kept in bots/archive/2026-12-03-trial/stacked"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
@@ -64,6 +76,10 @@
       {
         "date": "2026-12-07",
         "what": "Quarterly framing added to the model's instructions (from the decision of 7 December, same book, no restart): it is told it is judged per calendar quarter on return and Sharpe ratio against SPY with dividends, after fees, that trading costs, and that it should hold a thesis over the quarter instead of reacting to daily news. It keeps that thesis from day to day and writes a report for the owner after each quarter, published here. Framing only: no new rule or limit"
+      },
+      {
+        "date": "2027-01-04",
+        "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
     ]
   },
