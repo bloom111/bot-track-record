@@ -15,3 +15,7 @@ session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,fi
 2026-12-04,4e15d1f2b930,XLP,buy,,3,filled,3.0,92.64,2026-12-04T20:59:58.209766462Z,0.35,booked 2026-12-04
 2026-12-04,d81e4e38c7ce,SPY,buy,,3,expired,0.0,0.0,,0.0,booked 2026-12-04
 2026-12-04,4e92ab5e40c8,SHY,buy,,7,expired,0.0,0.0,,0.0,booked 2026-12-04
+2026-12-07,5052899bb11c,SPY,buy,1815.66,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-07,f80fb01ea25e,XLV,buy,373.61,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-07,db1ba66e455d,XLP,buy,82.37,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-07,7e393ffeb7d1,SHY,buy,852.67,,pending_new,,,,,"submitted now, the fraction of a share"
