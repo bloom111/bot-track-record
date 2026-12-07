@@ -1,11 +1,13 @@
 {
  "capital": 4000,
  "cashBufferPct": 1,
+ "closeOrders": false,
  "closeWindow": [
   16,
   110
  ],
  "data_feed": "sip",
+ "deposit": 200,
  "effort": "high",
  "fee": 0,
  "feeMaxPct": 1,
