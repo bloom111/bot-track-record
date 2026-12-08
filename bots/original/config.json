@@ -9,6 +9,7 @@
  },
  "capital": 4000,
  "data_feed": "sip",
+ "deposit": 200,
  "fee": 0,
  "feeMaxPct": 1,
  "feeMin": 0.35,
