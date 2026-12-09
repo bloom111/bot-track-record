@@ -78,6 +78,10 @@
         "what": "Quarterly framing added to the model's instructions (from the decision of 7 December, same book, no restart): it is told it is judged per calendar quarter on return and Sharpe ratio against SPY with dividends, after fees, that trading costs, and that it should hold a thesis over the quarter instead of reacting to daily news. It keeps that thesis from day to day and writes a report for the owner after each quarter, published here. Framing only: no new rule or limit"
       },
       {
+        "date": "2026-12-10",
+        "what": "The model's API cost is now charged to the bot's cash at each close, like a fee, so its value and returns are after API costs. The first charge covers everything spent since the start (about $3.66 for 4-9 December)"
+      },
+      {
         "date": "2027-01-04",
         "what": "$200 is paid into the book on the first trading day of every month (first on 4 Jan 2027); the SPY comparison gets the same deposits, and returns are time-weighted so deposits are not counted as gain"
       }
