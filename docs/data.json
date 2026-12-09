@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-09T04:09:57Z",
+ "built_at_utc": "2026-12-09T05:59:16Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -173,8 +173,8 @@
    "orders": 8,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-08T07:11:40Z",
-    "last_session": "2026-12-07",
+    "published_at_utc": "2026-12-09T05:59:05Z",
+    "last_session": "2026-12-08",
     "started": "2026-12-03",
     "cash": 38.64,
     "positions": {
@@ -203,27 +203,33 @@
      "bot": 3954.01,
      "spy": 3902.04,
      "paid_in": 4000.0
+    },
+    {
+     "d": "2026-12-08",
+     "bot": 3971.24,
+     "spy": 3919.46,
+     "paid_in": 4000.0
     }
    ],
    "start": "2026-12-03",
-   "last": "2026-12-07",
+   "last": "2026-12-08",
    "fees_paid": 1.4,
    "paid_in": 4000.0,
    "deposits": 0.0,
-   "bot_value": 3954.01,
-   "spy_value": 3902.04,
-   "bot_return_pct": -1.15,
-   "spy_return_pct": -2.44,
-   "bot_after_tax": 3954.01,
-   "spy_after_tax": 3902.04,
+   "bot_value": 3971.24,
+   "spy_value": 3919.46,
+   "bot_return_pct": -0.72,
+   "spy_return_pct": -2.0,
+   "bot_after_tax": 3971.24,
+   "spy_after_tax": 3919.46,
    "bot_stats": {
-    "sessions": 2,
-    "vol_pct": 12.82,
+    "sessions": 3,
+    "vol_pct": 12.96,
     "max_drawdown_pct": -1.15
    },
    "spy_stats": {
-    "sessions": 2,
-    "vol_pct": 6.16,
+    "sessions": 3,
+    "vol_pct": 15.95,
     "max_drawdown_pct": -2.44
    }
   },
