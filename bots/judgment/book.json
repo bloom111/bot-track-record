@@ -1,27 +1,11 @@
 {
- "published_at_utc": "2026-12-15T19:49:48Z",
- "last_session": "2026-12-14",
+ "published_at_utc": "2026-12-15T21:26:01Z",
+ "last_session": "2026-12-15",
  "started": "2026-12-04",
- "cash": 38.21,
+ "cash": 38.67,
  "positions": {
   "SHY": 10.801153,
-  "SPY": 3.593356,
-  "XLV": 2.588611
+  "SPY": 4.248967
  },
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "5b88c7587d05",
-   "session": "2026-12-15",
-   "symbol": "SPY",
-   "side": "buy",
-   "notional": 454.66
-  },
-  {
-   "order_ref": "8b81e6a5a769",
-   "session": "2026-12-15",
-   "symbol": "XLV",
-   "side": "sell",
-   "qty": 2.588611226
-  }
- ]
+ "orders_waiting_to_fill": []
 }
