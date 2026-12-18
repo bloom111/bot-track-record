@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-18T20:23:35Z",
+ "built_at_utc": "2026-12-18T21:26:25Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -402,33 +402,18 @@
    ],
    "settings_file": "bots/judgment/config.json",
    "reports": [],
-   "orders": 34,
+   "orders": 36,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-18T19:49:18Z",
-    "last_session": "2026-12-17",
+    "published_at_utc": "2026-12-18T21:26:10Z",
+    "last_session": "2026-12-18",
     "started": "2026-12-04",
-    "cash": 37.21,
+    "cash": 52.8,
     "positions": {
-     "SHY": 10.801153,
-     "SPY": 4.248967
+     "SHY": 5.426634,
+     "SPY": 4.84308
     },
-    "orders_waiting_to_fill": [
-     {
-      "order_ref": "1140f9aaa912",
-      "session": "2026-12-18",
-      "symbol": "SHY",
-      "side": "sell",
-      "qty": 5.374519
-     },
-     {
-      "order_ref": "2574b752ca94",
-      "session": "2026-12-18",
-      "symbol": "SPY",
-      "side": "buy",
-      "notional": 431.68
-     }
-    ]
+    "orders_waiting_to_fill": []
    },
    "series": [
     {
@@ -490,27 +475,33 @@
      "bot": 3971.6,
      "spy": 3950.54,
      "paid_in": 4000.0
+    },
+    {
+     "d": "2026-12-18",
+     "bot": 4015.76,
+     "spy": 4008.7,
+     "paid_in": 4000.0
     }
    ],
    "start": "2026-12-04",
-   "last": "2026-12-17",
-   "fees_paid": 4.45,
+   "last": "2026-12-18",
+   "fees_paid": 5.15,
    "paid_in": 4000.0,
    "deposits": 0.0,
-   "bot_value": 3971.6,
-   "spy_value": 3950.54,
-   "bot_return_pct": -0.66,
-   "spy_return_pct": -1.23,
-   "bot_after_tax": 3971.6,
-   "spy_after_tax": 3950.54,
+   "bot_value": 4015.76,
+   "spy_value": 4008.7,
+   "bot_return_pct": 0.44,
+   "spy_return_pct": 0.23,
+   "bot_after_tax": 4011.6,
+   "spy_after_tax": 4007.09,
    "bot_stats": {
-    "sessions": 9,
-    "vol_pct": 20.09,
+    "sessions": 10,
+    "vol_pct": 19.84,
     "max_drawdown_pct": -4.0
    },
    "spy_stats": {
-    "sessions": 9,
-    "vol_pct": 27.84,
+    "sessions": 10,
+    "vol_pct": 27.44,
     "max_drawdown_pct": -5.43
    }
   },
