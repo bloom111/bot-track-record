@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-18T01:49:38Z",
+ "built_at_utc": "2026-12-18T19:49:47Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -396,10 +396,10 @@
    ],
    "settings_file": "bots/judgment/config.json",
    "reports": [],
-   "orders": 32,
+   "orders": 34,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-17T21:26:04Z",
+    "published_at_utc": "2026-12-18T19:49:18Z",
     "last_session": "2026-12-17",
     "started": "2026-12-04",
     "cash": 37.21,
@@ -407,7 +407,22 @@
      "SHY": 10.801153,
      "SPY": 4.248967
     },
-    "orders_waiting_to_fill": []
+    "orders_waiting_to_fill": [
+     {
+      "order_ref": "1140f9aaa912",
+      "session": "2026-12-18",
+      "symbol": "SHY",
+      "side": "sell",
+      "qty": 5.374519
+     },
+     {
+      "order_ref": "2574b752ca94",
+      "session": "2026-12-18",
+      "symbol": "SPY",
+      "side": "buy",
+      "notional": 431.68
+     }
+    ]
    },
    "series": [
     {
