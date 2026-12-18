@@ -33,3 +33,5 @@ session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,fi
 2026-12-15,5b88c7587d05,SPY,buy,454.66,,filled,0.655610287,693.476,2026-12-15T19:49:45.623845214Z,0.35,booked 2026-12-15
 2026-12-18,1140f9aaa912,SHY,sell,,5.374519,pending_new,,,,,submitted now
 2026-12-18,2574b752ca94,SPY,buy,431.68,,pending_new,,,,,"submitted now, the fraction of a share"
+2026-12-18,1140f9aaa912,SHY,sell,,5.374519,filled,5.374519,81.1,2026-12-18T19:49:17.745944741Z,0.35,booked 2026-12-18
+2026-12-18,2574b752ca94,SPY,buy,431.68,,filled,0.594113777,726.578,2026-12-18T19:49:16.145913083Z,0.35,booked 2026-12-18

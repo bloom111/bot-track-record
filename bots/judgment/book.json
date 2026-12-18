@@ -1,26 +1,11 @@
 {
- "published_at_utc": "2026-12-18T19:49:18Z",
- "last_session": "2026-12-17",
+ "published_at_utc": "2026-12-18T21:26:10Z",
+ "last_session": "2026-12-18",
  "started": "2026-12-04",
- "cash": 37.21,
+ "cash": 52.8,
  "positions": {
-  "SHY": 10.801153,
-  "SPY": 4.248967
+  "SHY": 5.426634,
+  "SPY": 4.84308
  },
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "1140f9aaa912",
-   "session": "2026-12-18",
-   "symbol": "SHY",
-   "side": "sell",
-   "qty": 5.374519
-  },
-  {
-   "order_ref": "2574b752ca94",
-   "session": "2026-12-18",
-   "symbol": "SPY",
-   "side": "buy",
-   "notional": 431.68
-  }
- ]
+ "orders_waiting_to_fill": []
 }
