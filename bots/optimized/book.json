@@ -1,23 +1,10 @@
 {
- "published_at_utc": "2026-12-21T20:23:40Z",
- "last_session": "2026-12-21",
+ "published_at_utc": "2026-12-22T20:23:40Z",
+ "last_session": "2026-12-22",
  "started": "2026-12-04",
- "cash": 4000.0,
- "positions": {},
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "005cbfc01349",
-   "session": "2026-12-21",
-   "symbol": "LEN",
-   "side": "buy",
-   "notional": 54.2
-  },
-  {
-   "order_ref": "7aa0ff82dc33",
-   "session": "2026-12-21",
-   "symbol": "LEN",
-   "side": "buy",
-   "qty": 12
-  }
- ]
+ "cash": 3945.46,
+ "positions": {
+  "LEN": 0.871951
+ },
+ "orders_waiting_to_fill": []
 }

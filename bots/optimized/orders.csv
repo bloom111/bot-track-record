@@ -1,3 +1,5 @@
 session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
 2026-12-21,7aa0ff82dc33,LEN,buy,,12,pending_new,,,,,submitted
 2026-12-21,005cbfc01349,LEN,buy,54.2,,pending_new,,,,,"submitted (fraction, sent now)"
+2026-12-21,005cbfc01349,LEN,buy,54.2,,filled,0.871950827,62.148,2026-12-21T20:23:21.703318Z,,booked 2026-12-22
+2026-12-21,7aa0ff82dc33,LEN,buy,,12,expired,0.0,0.0,,,booked 2026-12-22
