@@ -8,6 +8,7 @@
   "n": 100
  },
  "capital": 4000,
+ "closeOrders": false,
  "core": "trend",
  "coreBandPct": 2,
  "coreBufferPct": 1,

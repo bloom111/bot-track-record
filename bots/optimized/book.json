@@ -1,10 +1,25 @@
 {
- "published_at_utc": "2026-12-22T20:23:40Z",
- "last_session": "2026-12-22",
+ "published_at_utc": "2026-12-23T20:23:17Z",
+ "last_session": "2026-12-23",
  "started": "2026-12-04",
  "cash": 3945.46,
  "positions": {
   "LEN": 0.871951
  },
- "orders_waiting_to_fill": []
+ "orders_waiting_to_fill": [
+  {
+   "order_ref": "f5c854142e9a",
+   "session": "2026-12-23",
+   "symbol": "EXC",
+   "side": "buy",
+   "notional": 800.08
+  },
+  {
+   "order_ref": "bae4fbf90ad6",
+   "session": "2026-12-23",
+   "symbol": "SPY",
+   "side": "buy",
+   "notional": 3105.02
+  }
+ ]
 }
