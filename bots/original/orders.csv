@@ -1,2 +1,3 @@
 session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,filled_at,fee,note
 2026-12-21,7cae8de09ba8,LEN,buy,283.7,,accepted,,,,,submitted
+2026-12-21,7cae8de09ba8,LEN,buy,283.7,,filled,4.547821893,62.379312,2026-12-22T14:34:34.335065464Z,,booked 2026-12-22

@@ -1,16 +1,10 @@
 {
- "published_at_utc": "2026-12-22T02:50:32Z",
- "last_session": "2026-12-21",
+ "published_at_utc": "2026-12-23T01:39:03Z",
+ "last_session": "2026-12-22",
  "started": "2026-12-03",
- "cash": 4000.0,
- "positions": {},
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "7cae8de09ba8",
-   "session": "2026-12-21",
-   "symbol": "LEN",
-   "side": "buy",
-   "notional": 283.7
-  }
- ]
+ "cash": 3715.96,
+ "positions": {
+  "LEN": 4.547822
+ },
+ "orders_waiting_to_fill": []
 }
