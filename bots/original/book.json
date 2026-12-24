@@ -1,25 +1,27 @@
 {
- "published_at_utc": "2026-12-23T21:26:17Z",
- "last_session": "2026-12-23",
+ "published_at_utc": "2026-12-24T21:26:22Z",
+ "last_session": "2026-12-24",
  "started": "2026-12-03",
- "cash": 3715.96,
+ "cash": 3005.38,
  "positions": {
-  "LEN": 4.547822
+  "EXC": 8.11106,
+  "LEN": 4.547822,
+  "UDR": 9.311286
  },
  "orders_waiting_to_fill": [
   {
-   "order_ref": "963c10b2f029",
-   "session": "2026-12-23",
-   "symbol": "EXC",
+   "order_ref": "6a74edc6e150",
+   "session": "2026-12-24",
+   "symbol": "CMCSA",
    "side": "buy",
-   "notional": 354.95
+   "notional": 353.86
   },
   {
-   "order_ref": "447eb349b06e",
-   "session": "2026-12-23",
-   "symbol": "UDR",
+   "order_ref": "d2278c60325e",
+   "session": "2026-12-24",
+   "symbol": "RKT",
    "side": "buy",
-   "notional": 354.95
+   "notional": 353.86
   }
  ]
 }
