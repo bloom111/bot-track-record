@@ -1,26 +1,27 @@
 {
- "published_at_utc": "2026-12-24T21:26:24Z",
- "last_session": "2026-12-24",
+ "published_at_utc": "2026-12-28T20:23:17Z",
+ "last_session": "2026-12-28",
  "started": "2026-12-04",
- "cash": 39.68,
+ "cash": 35.93,
  "positions": {
   "EXC": 18.337612,
-  "LEN": 0.871951
+  "LEN": 0.871951,
+  "RKT": 51.527122
  },
  "orders_waiting_to_fill": [
   {
-   "order_ref": "b1628027721f",
-   "session": "2026-12-24",
-   "symbol": "RKT",
+   "order_ref": "6e3a4267e166",
+   "session": "2026-12-28",
+   "symbol": "CPRT",
    "side": "buy",
-   "notional": 807.44
+   "notional": 805.44
   },
   {
-   "order_ref": "9942949c8f66",
-   "session": "2026-12-24",
+   "order_ref": "b515f3b10e89",
+   "session": "2026-12-28",
    "symbol": "SPY",
    "side": "sell",
-   "qty": 1.092209
+   "qty": 1.096349
   }
  ]
 }
