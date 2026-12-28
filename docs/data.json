@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-28T19:48:36Z",
+ "built_at_utc": "2026-12-28T20:23:35Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -192,31 +192,32 @@
    ],
    "settings_file": "bots/optimized/config.json",
    "reports": [],
-   "orders": 10,
+   "orders": 14,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-24T21:26:24Z",
-    "last_session": "2026-12-24",
+    "published_at_utc": "2026-12-28T20:23:17Z",
+    "last_session": "2026-12-28",
     "started": "2026-12-04",
-    "cash": 39.68,
+    "cash": 35.93,
     "positions": {
      "EXC": 18.337612,
-     "LEN": 0.871951
+     "LEN": 0.871951,
+     "RKT": 51.527122
     },
     "orders_waiting_to_fill": [
      {
-      "order_ref": "b1628027721f",
-      "session": "2026-12-24",
-      "symbol": "RKT",
+      "order_ref": "6e3a4267e166",
+      "session": "2026-12-28",
+      "symbol": "CPRT",
       "side": "buy",
-      "notional": 807.44
+      "notional": 805.44
      },
      {
-      "order_ref": "9942949c8f66",
-      "session": "2026-12-24",
+      "order_ref": "b515f3b10e89",
+      "session": "2026-12-28",
       "symbol": "SPY",
       "side": "sell",
-      "qty": 1.092209
+      "qty": 1.096349
      }
     ]
    },
@@ -310,27 +311,33 @@
      "bot": 4037.22,
      "spy": 4088.91,
      "paid_in": 4000.0
+    },
+    {
+     "d": "2026-12-28",
+     "bot": 4027.22,
+     "spy": 4081.79,
+     "paid_in": 4000.0
     }
    ],
    "start": "2026-12-04",
-   "last": "2026-12-24",
-   "fees_paid": 1.05,
+   "last": "2026-12-28",
+   "fees_paid": 1.75,
    "paid_in": 4000.0,
    "deposits": 0.0,
-   "bot_value": 4037.22,
-   "spy_value": 4088.91,
-   "bot_return_pct": 0.93,
-   "spy_return_pct": 2.23,
-   "bot_after_tax": 4027.4,
-   "spy_after_tax": 4072.49,
+   "bot_value": 4027.22,
+   "spy_value": 4081.79,
+   "bot_return_pct": 0.68,
+   "spy_return_pct": 2.05,
+   "bot_after_tax": 4020.04,
+   "spy_after_tax": 4066.69,
    "bot_stats": {
-    "sessions": 14,
-    "vol_pct": 3.9,
-    "max_drawdown_pct": 0.0
+    "sessions": 15,
+    "vol_pct": 3.97,
+    "max_drawdown_pct": -0.25
    },
    "spy_stats": {
-    "sessions": 14,
-    "vol_pct": 19.32,
+    "sessions": 15,
+    "vol_pct": 18.67,
     "max_drawdown_pct": -4.6
    }
   },
