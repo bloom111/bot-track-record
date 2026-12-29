@@ -13,3 +13,7 @@ session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,fi
 2026-12-24,9942949c8f66,SPY,sell,,1.092209,filled,1.092209,736.47,2026-12-28T14:32:59.10291721Z,,booked 2026-12-28
 2026-12-28,6e3a4267e166,CPRT,buy,805.44,,pending_new,,,,,submitted (sent now)
 2026-12-28,b515f3b10e89,SPY,sell,,1.096349,pending_new,,,,,submitted (sent now)
+2026-12-28,6e3a4267e166,CPRT,buy,805.44,,filled,23.682152308,34.01,2026-12-28T20:23:09.495824Z,,booked 2026-12-29
+2026-12-28,b515f3b10e89,SPY,sell,,1.096349,filled,1.096349,739.0,2026-12-28T20:23:08.632322Z,,booked 2026-12-29
+2026-12-29,20dd28963772,TDG,buy,800.0,,pending_new,,,,,submitted (sent now)
+2026-12-29,30427b4b14b0,SPY,sell,,1.087057,pending_new,,,,,submitted (sent now)
