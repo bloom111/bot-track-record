@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-29T20:23:26Z",
+ "built_at_utc": "2026-12-29T21:26:54Z",
  "tax_rate": 0.26375,
  "fund_exemption": 0.3,
  "min_sessions": 60,
@@ -24,34 +24,29 @@
    ],
    "settings_file": "bots/original/config.json",
    "reports": [],
-   "orders": 12,
+   "orders": 15,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-28T21:26:27Z",
-    "last_session": "2026-12-28",
+    "published_at_utc": "2026-12-29T21:26:31Z",
+    "last_session": "2026-12-29",
     "started": "2026-12-03",
-    "cash": 2296.98,
+    "cash": 1566.12,
     "positions": {
      "CMCSA": 12.89378,
+     "CPRT": 10.753461,
      "EXC": 8.11106,
      "LEN": 4.547822,
+     "MCD": 1.269843,
      "RKT": 22.660668,
      "UDR": 9.311286
     },
     "orders_waiting_to_fill": [
      {
-      "order_ref": "376bf0d564d5",
-      "session": "2026-12-28",
-      "symbol": "CPRT",
+      "order_ref": "030e777bbf05",
+      "session": "2026-12-29",
+      "symbol": "TDG",
       "side": "buy",
-      "notional": 365.09
-     },
-     {
-      "order_ref": "20ebf0d5b9a4",
-      "session": "2026-12-28",
-      "symbol": "MCD",
-      "side": "buy",
-      "notional": 365.09
+      "notional": 366.13
      }
     ]
    },
@@ -157,27 +152,33 @@
      "bot": 4014.8,
      "spy": 4009.24,
      "paid_in": 4000.0
+    },
+    {
+     "d": "2026-12-29",
+     "bot": 4003.22,
+     "spy": 3996.7,
+     "paid_in": 4000.0
     }
    ],
    "start": "2026-12-03",
-   "last": "2026-12-28",
-   "fees_paid": 1.75,
+   "last": "2026-12-29",
+   "fees_paid": 2.45,
    "paid_in": 4000.0,
    "deposits": 0.0,
-   "bot_value": 4014.8,
-   "spy_value": 4009.24,
-   "bot_return_pct": 0.37,
-   "spy_return_pct": 0.24,
-   "bot_after_tax": 4010.9,
-   "spy_after_tax": 4007.53,
+   "bot_value": 4003.22,
+   "spy_value": 3996.7,
+   "bot_return_pct": 0.08,
+   "spy_return_pct": -0.07,
+   "bot_after_tax": 4002.37,
+   "spy_after_tax": 3996.7,
    "bot_stats": {
-    "sessions": 16,
-    "vol_pct": 0.76,
-    "max_drawdown_pct": 0.0
+    "sessions": 17,
+    "vol_pct": 1.41,
+    "max_drawdown_pct": -0.29
    },
    "spy_stats": {
-    "sessions": 16,
-    "vol_pct": 22.79,
+    "sessions": 17,
+    "vol_pct": 22.1,
     "max_drawdown_pct": -6.85
    }
   },
@@ -382,8 +383,8 @@
    "orders": 8,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-28T21:26:44Z",
-    "last_session": "2026-12-28",
+    "published_at_utc": "2026-12-29T21:26:47Z",
+    "last_session": "2026-12-29",
     "started": "2026-12-03",
     "cash": 48.22,
     "positions": {
@@ -496,27 +497,33 @@
      "bot": 4051.86,
      "spy": 4009.24,
      "paid_in": 4000.0
+    },
+    {
+     "d": "2026-12-29",
+     "bot": 4023.91,
+     "spy": 3996.7,
+     "paid_in": 4000.0
     }
    ],
    "start": "2026-12-03",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "fees_paid": 1.4,
    "paid_in": 4000.0,
    "deposits": 0.0,
-   "bot_value": 4051.86,
-   "spy_value": 4009.24,
-   "bot_return_pct": 1.3,
-   "spy_return_pct": 0.24,
-   "bot_after_tax": 4038.18,
-   "spy_after_tax": 4007.53,
+   "bot_value": 4023.91,
+   "spy_value": 3996.7,
+   "bot_return_pct": 0.6,
+   "spy_return_pct": -0.07,
+   "bot_after_tax": 4017.6,
+   "spy_after_tax": 3996.7,
    "bot_stats": {
-    "sessions": 16,
-    "vol_pct": 24.69,
+    "sessions": 17,
+    "vol_pct": 24.1,
     "max_drawdown_pct": -5.18
    },
    "spy_stats": {
-    "sessions": 16,
-    "vol_pct": 22.79,
+    "sessions": 17,
+    "vol_pct": 22.1,
     "max_drawdown_pct": -6.85
    }
   },
@@ -554,10 +561,10 @@
    "orders": 36,
    "closed_trades": 0,
    "book": {
-    "published_at_utc": "2026-12-28T21:26:10Z",
-    "last_session": "2026-12-28",
+    "published_at_utc": "2026-12-29T21:26:16Z",
+    "last_session": "2026-12-29",
     "started": "2026-12-04",
-    "cash": 50.26,
+    "cash": 49.62,
     "positions": {
      "SHY": 5.426634,
      "SPY": 4.84308
@@ -660,27 +667,33 @@
      "bot": 4067.47,
      "spy": 4070.36,
      "paid_in": 4000.0
+    },
+    {
+     "d": "2026-12-29",
+     "bot": 4055.59,
+     "spy": 4057.63,
+     "paid_in": 4000.0
     }
    ],
    "start": "2026-12-04",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "fees_paid": 5.15,
    "paid_in": 4000.0,
    "deposits": 0.0,
-   "bot_value": 4067.47,
-   "spy_value": 4070.36,
-   "bot_return_pct": 1.74,
-   "spy_return_pct": 1.77,
-   "bot_after_tax": 4049.67,
-   "spy_after_tax": 4057.37,
+   "bot_value": 4055.59,
+   "spy_value": 4057.63,
+   "bot_return_pct": 1.44,
+   "spy_return_pct": 1.45,
+   "bot_after_tax": 4040.93,
+   "spy_after_tax": 4046.99,
    "bot_stats": {
-    "sessions": 15,
-    "vol_pct": 16.55,
+    "sessions": 16,
+    "vol_pct": 16.07,
     "max_drawdown_pct": -4.0
    },
    "spy_stats": {
-    "sessions": 15,
-    "vol_pct": 22.62,
+    "sessions": 16,
+    "vol_pct": 21.92,
     "max_drawdown_pct": -5.43
    }
   },
