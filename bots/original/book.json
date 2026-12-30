@@ -1,8 +1,8 @@
 {
- "published_at_utc": "2026-12-29T21:26:31Z",
- "last_session": "2026-12-29",
+ "published_at_utc": "2026-12-30T21:26:40Z",
+ "last_session": "2026-12-30",
  "started": "2026-12-03",
- "cash": 1566.12,
+ "cash": 1199.65,
  "positions": {
   "CMCSA": 12.89378,
   "CPRT": 10.753461,
@@ -10,15 +10,8 @@
   "LEN": 4.547822,
   "MCD": 1.269843,
   "RKT": 22.660668,
+  "TDG": 0.281967,
   "UDR": 9.311286
  },
- "orders_waiting_to_fill": [
-  {
-   "order_ref": "030e777bbf05",
-   "session": "2026-12-29",
-   "symbol": "TDG",
-   "side": "buy",
-   "notional": 366.13
-  }
- ]
+ "orders_waiting_to_fill": []
 }

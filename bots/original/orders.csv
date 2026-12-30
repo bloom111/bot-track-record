@@ -14,3 +14,4 @@ session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,fi
 2026-12-28,376bf0d564d5,CPRT,buy,365.09,,filled,10.753460972,33.95,2026-12-29T14:31:25.126936205Z,,booked 2026-12-29
 2026-12-28,20ebf0d5b9a4,MCD,buy,365.09,,filled,1.269843478,287.5,2026-12-29T14:30:01.168339974Z,,booked 2026-12-29
 2026-12-29,030e777bbf05,TDG,buy,366.13,,accepted,,,,,submitted
+2026-12-29,030e777bbf05,TDG,buy,366.13,,filled,0.28196696,1298.45,2026-12-30T14:30:00.733561078Z,,booked 2026-12-30
