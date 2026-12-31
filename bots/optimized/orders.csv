@@ -20,3 +20,4 @@ session,order_ref,symbol,side,notional,qty,status,filled_qty,filled_avg_price,fi
 2026-12-29,20dd28963772,TDG,buy,800.0,,filled,0.615069388,1300.65,2026-12-29T20:22:59.364133Z,,booked 2026-12-30
 2026-12-29,30427b4b14b0,SPY,sell,,1.087057,filled,1.087057,736.25,2026-12-29T20:23:00.198756Z,,booked 2026-12-30
 2026-12-30,0b343f3e3109,SPY,sell,,0.959140806,pending_new,,,,,submitted (sent now)
+2026-12-30,0b343f3e3109,SPY,sell,,0.959140806,filled,0.959140806,728.974,2026-12-30T20:22:57.126947Z,,booked 2026-12-31
